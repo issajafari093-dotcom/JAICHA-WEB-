@@ -1,122 +1,88 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAICHA WEB | Admin Login</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #080f20;
-    color: white;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.login-box {
-    width: 100%;
-    max-width: 400px;
-    background: #14233e;
-    padding: 35px;
-    border: 1px solid #d4af37;
-    border-radius: 12px;
-}
-
-h1 {
-    text-align: center;
-    color: #d4af37;
-}
-
-p {
-    text-align: center;
-    color: #b8c3d5;
-    margin: 15px 0 25px;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border-radius: 6px;
-    border: 1px solid #52617a;
-    background: #080f20;
-    color: white;
-}
-
-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 15px;
-    background: #d4af37;
-    color: #080f20;
-    font-weight: bold;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-#message {
-    color: #ff8585;
-    margin-top: 15px;
-    text-align: center;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin-top: 20px;
-    color: #d4af37;
-    text-decoration: none;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAICHA WEB | Learn Programming</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<div class="login-box">
-    <h1>JAICHA WEB</h1>
-    <p>Administrator Login</p>
+    <header>
+        <div class="logo">JAICHA WEB</div>
 
-    <form id="loginForm">
-        <input
-            type="text"
-            id="username"
-            placeholder="Admin Username"
-            required
-        >
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="exams.html">Examinations</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Admin Password"
-            required
-        >
+    <main>
+        <section class="hero">
+            <h1>WELCOME TO JAICHA WEB</h1>
 
-        <button type="submit">LOGIN</button>
-    </form>
+            <h2>Learn. Practice. Build Your Future.</h2>
 
-    <div id="message"></div>
+            <p>
+                Welcome to JAICHA WEB Programming Academy.
+                Learn programming step by step, access study
+                materials and test your knowledge through exams.
+            </p>
 
-    <a class="back" href="../index.html">Back to Website</a>
-</div>
+            <a href="courses.html" class="btn">
+                START LEARNING
+            </a>
+        </section>
 
-<script>
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+        <section class="courses">
+            <h2>Our Programming Courses</h2>
 
-    document.getElementById("message").textContent =
-        "Secure login is not connected yet. Flask authentication is required.";
-});
-</script>
+            <div class="course-card">
+                <h3>HTML</h3>
+                <p>Learn how to create web pages.</p>
+                <a href="courses.html">Explore Course</a>
+            </div>
+
+            <div class="course-card">
+                <h3>CSS</h3>
+                <p>Learn how to style beautiful websites.</p>
+                <a href="courses.html">Explore Course</a>
+            </div>
+
+            <div class="course-card">
+                <h3>JavaScript</h3>
+                <p>Learn how to make websites interactive.</p>
+                <a href="courses.html">Explore Course</a>
+            </div>
+
+            <div class="course-card">
+                <h3>Python</h3>
+                <p>Learn programming and problem solving.</p>
+                <a href="courses.html">Explore Course</a>
+            </div>
+        </section>
+
+        <section class="hero">
+            <h2>Test Your Knowledge</h2>
+            <p>
+                Practice what you have learned through
+                our programming examinations.
+            </p>
+
+            <a href="exams.html" class="btn">
+                TAKE AN EXAM
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 JAICHA WEB. All Rights Reserved.</p>
+        <p>Learn Programming. Build Your Future.</p>
+    </footer>
 
 </body>
 </html>

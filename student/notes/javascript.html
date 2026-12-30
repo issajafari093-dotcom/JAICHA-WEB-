@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA | Complete JavaScript Course</title>
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#071426;color:#eaf0fa;font-family:Arial,sans-serif;line-height:1.75}
+header{background:#102744;padding:28px 7%;border-bottom:2px solid #d6ad48}
+header h1{color:#e8bd57;margin:0}
+nav{padding:14px 7%;background:#0c1e35;display:flex;gap:18px;flex-wrap:wrap}
+a{color:#e8bd57;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1050px;margin:auto;padding:25px}
+section{background:#10233d;border:1px solid #29415e;border-radius:12px;padding:22px;margin:20px 0}
+h2,h3{color:#e8bd57}
+pre{background:#050d19;color:#bce4c8;padding:16px;border-radius:8px;overflow-x:auto;border-left:3px solid #d6ad48}
+button{background:#d6ad48;color:#071426;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.question{padding:14px 0;border-bottom:1px solid #29415e}
+footer{text-align:center;padding:25px;color:#9eacc0}
+</style>
+</head>
+<body>
+<header>
+<h1>JAICHA WEB — JAVASCRIPT</h1>
+<p>Complete JavaScript Programming Course | Beginner to Advanced</p>
+</header>
+<nav>
+<a href="../dashboard.html">Student Dashboard</a>
+<a href="../../index.html">Home</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="python.html">Python</a>
+<a href="termux.html">Termux</a>
+</nav>
+
+<div class="container">
+
+<section>
+<h2>Course Introduction</h2>
+<p>JavaScript is a programming language used to make websites interactive and dynamic. It can run in web browsers and in environments such as Node.js.</p>
+<h3>Learning objectives</h3>
+<ul>
+<li>Understand JavaScript syntax and variables.</li>
+<li>Work with data types and operators.</li>
+<li>Use conditions, loops and functions.</li>
+<li>Understand arrays and objects.</li>
+<li>Manipulate HTML using the DOM.</li>
+<li>Handle events and forms.</li>
+<li>Work with asynchronous code and APIs.</li>
+<li>Build practical JavaScript projects.</li>
+</ul>
+</section>
+
+<section id="ch1"><h2>Chapter 1: Introduction to JavaScript</h2>
+<p>JavaScript adds behaviour to websites. For example, it can respond when a user clicks a button, validates a form or updates page content.</p>
+<p>The three main web technologies are:</p>
+<ul><li>HTML — structure.</li><li>CSS — presentation.</li><li>JavaScript — behaviour.</li></ul>
+<pre>console.log("Hello, JAICHA!");</pre>
+<p><code>console.log()</code> displays information in the browser developer console or JavaScript runtime.</p>
+</section>
+
+<section id="ch2"><h2>Chapter 2: Adding JavaScript to HTML</h2>
+<h3>Internal JavaScript</h3>
+<pre>&lt;script&gt;
+console.log("Hello World");
+&lt;/script&gt;</pre>
+<h3>External JavaScript</h3>
+<pre>&lt;script src="script.js" defer&gt;&lt;/script&gt;</pre>
+<p>External files keep JavaScript separate from HTML. The <code>defer</code> attribute makes an external script execute after HTML parsing is complete.</p>
+</section>
+
+<section id="ch3"><h2>Chapter 3: Variables</h2>
+<p>Variables store references to values.</p>
+<pre>let student = "Amina";
+const school = "JAICHA Academy";
+var age = 20;
+
+console.log(student);
+console.log(school);
+console.log(age);</pre>
+<ul>
+<li><code>let</code> declares a variable that can be reassigned.</li>
+<li><code>const</code> declares a binding that cannot be reassigned.</li>
+<li><code>var</code> is an older declaration style.</li>
+</ul>
+<p>Prefer <code>const</code> by default and use <code>let</code> when reassignment is required.</p>
+</section>
+
+<section id="ch4"><h2>Chapter 4: Data Types</h2>
+<pre>let name = "Juma";       // String
+let age = 18;            // Number
+let active = true;       // Boolean
+let result;              // Undefined
+let empty = null;        // Null
+let person = {name:"Amina"}; // Object
+let numbers = [1,2,3];   // Array</pre>
+<p>JavaScript is dynamically typed, meaning a variable can be assigned values of different types.</p>
+<pre>console.log(typeof name);
+console.log(typeof age);
+console.log(typeof active);</pre>
+</section>
+
+<section id="ch5"><h2>Chapter 5: Operators</h2>
+<h3>Arithmetic</h3>
+<pre>let a = 10;
+let b = 3;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);
+console.log(a ** b);</pre>
+<h3>Comparison</h3>
+<pre>console.log(10 > 5);
+console.log(10 === 10);
+console.log(10 !== 5);</pre>
+<h3>Logical operators</h3>
+<pre>console.log(true && false);
+console.log(true || false);
+console.log(!true);</pre>
+<p>Use <code>===</code> for strict equality because it compares both value and type.</p>
+</section>
+
+<section id="ch6"><h2>Chapter 6: Strings</h2>
+<pre>let message = "Learn JavaScript";
+
+console.log(message.length);
+console.log(message.toUpperCase());
+console.log(message.toLowerCase());
+console.log(message.includes("Java"));
+console.log(message.slice(0,5));
+
+let name = "Amina";
+console.log(`Welcome ${name}!`);</pre>
+<p>Template literals use backticks and allow expressions inside <code>${'${...}'}</code>.</p>
+</section>
+
+<section id="ch7"><h2>Chapter 7: Numbers and Math</h2>
+<pre>console.log(Math.round(4.6));
+console.log(Math.floor(4.9));
+console.log(Math.ceil(4.1));
+console.log(Math.sqrt(25));
+console.log(Math.max(10,20,5));
+console.log(Math.min(10,20,5));
+console.log(Math.random());</pre>
+<p><code>Math.random()</code> returns a pseudo-random number greater than or equal to zero and less than one.</p>
+</section>
+
+<section id="ch8"><h2>Chapter 8: Conditional Statements</h2>
+<pre>let marks = 75;
+
+if (marks >= 80) {
+    console.log("Excellent");
+} else if (marks >= 50) {
+    console.log("Pass");
+} else {
+    console.log("Try again");
+}</pre>
+<h3>Switch statement</h3>
+<pre>let day = 2;
+
+switch(day) {
+    case 1:
+        console.log("Monday");
+        break;
+    case 2:
+        console.log("Tuesday");
+        break;
+    default:
+        console.log("Unknown day");
+}</pre>
+</section>
+
+<section id="ch9"><h2>Chapter 9: Loops</h2>
+<h3>For loop</h3>
+<pre>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}</pre>
+<h3>While loop</h3>
+<pre>let count = 1;
+
+while (count <= 5) {
+    console.log(count);
+    count++;
+}</pre>
+<h3>For...of</h3>
+<pre>const names = ["Amina","Juma","Neema"];
+
+for (const name of names) {
+    console.log(name);
+}</pre>
+</section>
+
+<section id="ch10"><h2>Chapter 10: Functions</h2>
+<p>Functions are reusable blocks of code.</p>
+<pre>function greet() {
+    console.log("Welcome!");
+}
+
+greet();</pre>
+<h3>Parameters and return</h3>
+<pre>function add(a,b) {
+    return a + b;
+}
+
+let answer = add(10,5);
+console.log(answer);</pre>
+<h3>Arrow function</h3>
+<pre>const multiply = (a,b) => a * b;
+
+console.log(multiply(4,5));</pre>
+</section>
+
+<section id="ch11"><h2>Chapter 11: Arrays</h2>
+<p>An array stores multiple values in one ordered collection.</p>
+<pre>const students = ["Amina","Juma","Neema"];
+
+console.log(students[0]);
+
+students.push("Peter");
+students.pop();
+students.unshift("Mary");
+students.shift();
+
+console.log(students.length);</pre>
+<p>Array indexes begin at zero. Arrays can contain different types of values.</p>
+</section>
+
+<section id="ch12"><h2>Chapter 12: Array Methods</h2>
+<pre>const numbers = [1,2,3,4,5];
+
+const doubled = numbers.map(n => n * 2);
+const even = numbers.filter(n => n % 2 === 0);
+const found = numbers.find(n => n > 3);
+const total = numbers.reduce((sum,n) => sum + n, 0);
+
+console.log(doubled);
+console.log(even);
+console.log(found);
+console.log(total);</pre>
+<p><code>map()</code> transforms elements, <code>filter()</code> selects elements, <code>find()</code> returns the first matching element, and <code>reduce()</code> combines elements into a single result.</p>
+</section>
+
+<section id="ch13"><h2>Chapter 13: Objects</h2>
+<p>Objects store information as key-value pairs.</p>
+<pre>const student = {
+    name: "Amina",
+    age: 18,
+    course: "JavaScript",
+    introduce: function() {
+        console.log("My name is " + this.name);
+    }
+};
+
+console.log(student.name);
+student.introduce();
+
+student.age = 19;
+student.grade = "A";</pre>
+<p>The <code>this</code> keyword can refer to the object that calls a method, depending on how the function is invoked.</p>
+</section>
+
+<section id="ch14"><h2>Chapter 14: Sets and Maps</h2>
+<h3>Set</h3>
+<pre>const numbers = new Set([1,2,2,3,4]);
+numbers.add(5);
+numbers.delete(1);
+
+console.log(numbers);
+console.log(numbers.has(3));</pre>
+<h3>Map</h3>
+<pre>const scores = new Map();
+
+scores.set("Amina",90);
+scores.set("Juma",85);
+
+console.log(scores.get("Amina"));
+console.log(scores.size);</pre>
+<p>A Set stores unique values. A Map stores key-value pairs and allows different types of keys.</p>
+</section>
+
+<section id="ch15"><h2>Chapter 15: DOM Introduction</h2>
+<p>DOM stands for Document Object Model. It represents an HTML page as a tree of objects that JavaScript can access and modify.</p>
+<pre>&lt;h1 id="heading"&gt;Hello&lt;/h1&gt;
+
+&lt;script&gt;
+const title = document.getElementById("heading");
+console.log(title.textContent);
+&lt;/script&gt;</pre>
+<p>The DOM allows JavaScript to change page content, structure and styles.</p>
+</section>
+
+<section id="ch16"><h2>Chapter 16: Selecting and Changing Elements</h2>
+<pre>const heading = document.querySelector("h1");
+const allCards = document.querySelectorAll(".card");
+
+heading.textContent = "JAICHA WEB";
+heading.style.color = "gold";
+
+const newParagraph = document.createElement("p");
+newParagraph.textContent = "Learning JavaScript";
+document.body.appendChild(newParagraph);</pre>
+<p>Use <code>textContent</code> for plain text. Avoid placing untrusted user input into <code>innerHTML</code>.</p>
+</section>
+
+<section id="ch17"><h2>Chapter 17: Events</h2>
+<p>Events allow JavaScript to respond to user actions.</p>
+<pre>&lt;button id="myButton"&gt;Click Me&lt;/button&gt;
+&lt;p id="output"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+const button = document.getElementById("myButton");
+const output = document.getElementById("output");
+
+button.addEventListener("click", function() {
+    output.textContent = "Button clicked!";
+});
+&lt;/script&gt;</pre>
+<p>Common events include <code>click</code>, <code>input</code>, <code>change</code>, <code>submit</code>, <code>keydown</code> and <code>load</code>.</p>
+</section>
+
+<section id="ch18"><h2>Chapter 18: Forms and Validation</h2>
+<pre>&lt;form id="registration"&gt;
+    &lt;input id="username" required minlength="3"
+           placeholder="Enter username"&gt;
+    &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+document.getElementById("registration")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    if (username.length >= 3) {
+        alert("Registration information accepted");
+    } else {
+        alert("Username is too short");
+    }
+});
+&lt;/script&gt;</pre>
+<p>Client-side validation improves user experience. Important data must also be validated on the server.</p>
+</section>
+
+<section id="ch19"><h2>Chapter 19: Error Handling</h2>
+<pre>try {
+    let result = 10 / 0;
+    console.log(result);
+} catch (error) {
+    console.log("An error occurred:", error.message);
+} finally {
+    console.log("Operation completed");
+}</pre>
+<h3>Throwing errors</h3>
+<pre>function checkAge(age) {
+    if (age < 0) {
+        throw new Error("Age cannot be negative");
+    }
+    return age;
+}
+
+try {
+    console.log(checkAge(-2));
+} catch(error) {
+    console.log(error.message);
+}</pre>
+</section>
+
+<section id="ch20"><h2>Chapter 20: JSON</h2>
+<p>JSON is a text format used to exchange data between applications.</p>
+<pre>const student = {
+    name: "Amina",
+    score: 90
+};
+
+const jsonData = JSON.stringify(student);
+console.log(jsonData);
+
+const restored = JSON.parse(jsonData);
+console.log(restored.name);</pre>
+<p><code>JSON.stringify()</code> converts supported JavaScript data into JSON text. <code>JSON.parse()</code> converts valid JSON text into JavaScript data.</p>
+</section>
+
+<section id="ch21"><h2>Chapter 21: Local Storage</h2>
+<p>Local storage allows a browser to keep string data between page visits.</p>
+<pre>localStorage.setItem("username","Amina");
+
+const savedName = localStorage.getItem("username");
+console.log(savedName);
+
+localStorage.removeItem("username");
+
+// Remove all entries for this website:
+localStorage.clear();</pre>
+<p>To store an object, convert it to JSON first. Do not store passwords or sensitive secrets in local storage.</p>
+<pre>const user = {name:"Amina", course:"JavaScript"};
+
+localStorage.setItem("user", JSON.stringify(user));
+
+const savedUser = JSON.parse(localStorage.getItem("user"));
+console.log(savedUser.name);</pre>
+</section>
+
+<section id="ch22"><h2>Chapter 22: Asynchronous JavaScript</h2>
+<p>Asynchronous operations allow JavaScript to handle tasks that take time without blocking normal page interaction.</p>
+<h3>setTimeout</h3>
+<pre>console.log("Start");
+
+setTimeout(() => {
+    console.log("This appears later");
+}, 2000);
+
+console.log("End");</pre>
+<h3>Promises</h3>
+<pre>const task = new Promise((resolve, reject) => {
+    resolve("Task completed");
+});
+
+task.then(result => console.log(result))
+    .catch(error => console.log(error));</pre>
+</section>
+
+<section id="ch23"><h2>Chapter 23: Async and Await</h2>
+<p><code>async</code> functions return promises. <code>await</code> pauses that function until a promise settles.</p>
+<pre>async function getMessage() {
+    return "Welcome to JAICHA";
+}
+
+getMessage().then(message => {
+    console.log(message);
+});</pre>
+<h3>Using await</h3>
+<pre>async function loadData() {
+    try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        const data = await response.json();
+        console.log(data);
+    } catch(error) {
+        console.log(error.message);
+    }
+}
+
+loadData();</pre>
+<p>This example requires an internet connection and a browser environment that supports fetch.</p>
+</section>
+
+<section id="ch24"><h2>Chapter 24: Classes and Object-Oriented JavaScript</h2>
+<pre>class Student {
+    constructor(name, course) {
+        this.name = name;
+        this.course = course;
+    }
+
+    introduce() {
+        console.log(`I am ${this.name}`);
+    }
+}
+
+const student1 = new Student("Amina","JavaScript");
+student1.introduce();</pre>
+<h3>Inheritance</h3>
+<pre>class Person {
+    constructor(name) {
+        this.name = name;
+    }
+
+    greet() {
+        console.log("Hello " + this.name);
+    }
+}
+
+class Teacher extends Person {
+    teach() {
+        console.log("Teaching programming");
+    }
+}
+
+const teacher = new Teacher("Juma");
+teacher.greet();
+teacher.teach();</pre>
+</section>
+
+<section id="ch25"><h2>Chapter 25: Modules and Project Structure</h2>
+<p>Modules allow code to be separated into reusable files.</p>
+<h3>math.js</h3>
+<pre>export function add(a,b) {
+    return a + b;
+}</pre>
+<h3>main.js</h3>
+<pre>import { add } from "./math.js";
+
+console.log(add(10,5));</pre>
+<h3>HTML connection</h3>
+<pre>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</pre>
+<p>Modules support named exports, default exports and imports. When testing browser modules, use a local development server rather than opening the HTML file directly in some browser configurations.</p>
+</section>
+
+<section>
+<h2>Practical JavaScript Projects</h2>
+<h3>Project 1: Counter</h3>
+<pre>&lt;h2 id="count"&gt;0&lt;/h2&gt;
+&lt;button id="increase"&gt;Increase&lt;/button&gt;
+
+&lt;script&gt;
+let count = 0;
+
+document.getElementById("increase")
+.addEventListener("click", () => {
+    count++;
+    document.getElementById("count").textContent = count;
+});
+&lt;/script&gt;</pre>
+
+<h3>Project 2: Simple Calculator</h3>
+<pre>function calculate(a, operator, b) {
+    if (operator === "+") return a + b;
+    if (operator === "-") return a - b;
+    if (operator === "*") return a * b;
+
+    if (operator === "/") {
+        if (b === 0) return "Cannot divide by zero";
+        return a / b;
+    }
+
+    return "Invalid operator";
+}
+
+console.log(calculate(10, "+", 5));</pre>
+
+<h3>Project 3: To-Do List</h3>
+<pre>const tasks = [];
+
+function addTask(task) {
+    tasks.push(task);
+}
+
+function showTasks() {
+    tasks.forEach((task, index) => {
+        console.log(index + 1, task);
+    });
+}
+
+addTask("Learn JavaScript");
+addTask("Build a website");
+showTasks();</pre>
+</section>
+
+<section>
+<h2>Practical Exercises</h2>
+<ol>
+<li>Display your name using console.log().</li>
+<li>Create variables for name, age and school.</li>
+<li>Write a program that adds two numbers.</li>
+<li>Check whether a number is even or odd.</li>
+<li>Print numbers from 1 to 100.</li>
+<li>Create a function that calculates the area of a rectangle.</li>
+<li>Create an array of ten student names.</li>
+<li>Create an object describing a student.</li>
+<li>Change a heading using the DOM.</li>
+<li>Create a button that changes the background colour.</li>
+<li>Build a form with input validation.</li>
+<li>Create a counter application.</li>
+<li>Build a simple calculator.</li>
+<li>Create a to-do list.</li>
+<li>Retrieve data from a public API.</li>
+</ol>
+</section>
+
+<section>
+<h2>Final JavaScript Examination</h2>
+<p>20 multiple-choice questions. Each question carries one mark.</p>
+<form id="exam">
+<div id="questions"></div>
+<button type="submit">Submit Examination</button>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Course Completion</h2>
+<p>Congratulations on completing the JavaScript course. Continue building projects and practising your coding skills.</p>
+<a href="../dashboard.html">← Return to Student Dashboard</a>
+</section>
+
+</div>
+<footer>© JAICHA WEB | JavaScript Complete Course</footer>
+
+<script>
+const questions = [
+["Which command displays information in the console?",["print()","console.log()","echo()","show()"],1],
+["Which keyword declares a reassignable variable?",["const","let","static","fixed"],1],
+["Which keyword declares a binding that cannot be reassigned?",["let","var","const","change"],2],
+["Which symbol is used for strict equality?",["=","==","===","!="],2],
+["Which type represents true or false?",["String","Boolean","Number","Object"],1],
+["Which method converts text to uppercase?",["toLowerCase()","toUpperCase()","upper()","capitalize()"],1],
+["Which statement makes a decision?",["if","loop","import","return"],0],
+["Which loop is commonly used to repeat a known number of times?",["if","for","switch","try"],1],
+["Which method adds an item to the end of an array?",["pop()","push()","shift()","find()"],1],
+["Which method creates a new array by transforming elements?",["map()","find()","pop()","join()"],0],
+["How do you access an object's name property?",["object->name","object.name","object:name","object/name"],1],
+["What does DOM stand for?",["Data Object Mode","Document Object Model","Digital Order Method","Document Output Machine"],1],
+["Which method selects the first matching CSS selector?",["getAll()","querySelector()","selectAll()","findElement()"],1],
+["Which method registers an event listener?",["addEventListener()","createEvent()","listen()","onEvent()"],0],
+["Which event is commonly used when a form is submitted?",["click","submit","hover","load"],1],
+["Which method converts an object into JSON text?",["JSON.parse()","JSON.stringify()","JSON.convert()","JSON.object()"],1],
+["Which browser API stores string data locally?",["sessionPrint","localStorage","console","document.write"],1],
+["What does an async function return?",["A promise","A number only","A CSS rule","An HTML element"],0],
+["Which keyword waits for a promise inside an async function?",["wait","pause","await","hold"],2],
+["Which keyword creates a class?",["object","class","newclass","define"],1]
+];
+
+const container = document.getElementById("questions");
+
+questions.forEach((q,i) => {
+    const div = document.createElement("div");
+    div.className = "question";
+
+    const title = document.createElement("p");
+    title.innerHTML = "<b>" + (i+1) + ". " + q[0] + "</b>";
+    div.appendChild(title);
+
+    q[1].forEach((option,j) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "q" + i;
+        radio.value = j;
+        radio.required = true;
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(option));
+        div.appendChild(label);
+    });
+
+    container.appendChild(div);
+});
+
+document.getElementById("exam").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let score = 0;
+
+    questions.forEach((q,i) => {
+        const selected = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (selected && Number(selected.value) === q[2]) {
+            score++;
+        }
+    });
+
+    const percentage = score / questions.length * 100;
+
+    document.getElementById("result").innerHTML =
+        "<h3>Your Result: " + score + " / 20</h3>" +
+        "<p>Percentage: " + percentage + "%</p>" +
+        "<h3>" + (percentage >= 50 ?
+        "Congratulations! You passed." :
+        "Keep studying and try again.") + "</h3>" +
+        "<p>This result is displayed in this browser only. It is not yet saved to a student account.</p>";
+});
+</script>
+</body>
+</html>

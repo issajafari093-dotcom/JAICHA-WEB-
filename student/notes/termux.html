@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termux Complete Course | JAICHA WEB</title>
+<style>
+:root{
+ --bg:#08111f;--panel:#111f33;--gold:#e8bd65;
+ --text:#edf2fa;--muted:#b8c3d5;--green:#9de4b5;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.75
+}
+header{
+ background:linear-gradient(135deg,#101d30,#182b45);
+ text-align:center;padding:30px 15px;
+ border-bottom:3px solid var(--gold)
+}
+header h1{color:var(--gold);margin:0}
+header p{color:var(--muted)}
+nav a{
+ display:inline-block;color:var(--gold);
+ text-decoration:none;margin:5px 10px
+}
+.container{max-width:1150px;margin:auto;padding:20px}
+h2,h3,h4{color:var(--gold)}
+.card,.chapter{
+ background:var(--panel);border:1px solid #293c55;
+ border-radius:13px;padding:22px;margin:20px 0
+}
+.chapter{scroll-margin-top:15px}
+.chapter-number{color:var(--green);font-weight:bold}
+pre{
+ background:#050b13;border:1px solid #293c55;
+ border-radius:8px;padding:16px;overflow-x:auto;
+ color:var(--green);white-space:pre-wrap
+}
+code{color:var(--green)}
+.note{
+ background:#192c43;border-left:4px solid var(--gold);
+ padding:12px;margin:15px 0;border-radius:5px
+}
+.exercise{
+ background:#102b29;border-left:4px solid #69bd8c;
+ padding:14px;margin-top:15px;border-radius:5px
+}
+.contents{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:9px
+}
+.contents a{
+ background:#1a2c43;padding:10px;border-radius:7px;
+ color:var(--text);text-decoration:none;border:1px solid #293c55
+}
+.contents a:hover{border-color:var(--gold);color:var(--gold)}
+button{
+ background:var(--gold);color:#101827;border:0;
+ border-radius:7px;padding:12px 18px;font-weight:bold;
+ cursor:pointer;margin:8px 5px
+}
+button:hover{opacity:.85}
+.question{
+ background:#192c43;padding:15px;margin:15px 0;
+ border-radius:8px
+}
+.question label{display:block;padding:5px;cursor:pointer}
+input{accent-color:var(--gold)}
+.result{padding:18px;background:#192c43;border-radius:8px;margin-top:20px}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #344963;padding:10px;text-align:left}
+footer{text-align:center;padding:25px;color:var(--muted)}
+a.back{color:var(--gold)}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>JAICHA WEB</h1>
+<h2>TERMUX COMPLETE COURSE</h2>
+<p>Beginner to Advanced | Practical Training</p>
+<nav>
+<a href="../dashboard.html">Student Dashboard</a>
+<a href="../../index.html">Home</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="javascript.html">JavaScript</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Welcome to the Termux Course</h2>
+<p>Welcome to the JAICHA WEB Termux learning programme. This course introduces you to the Android terminal environment and develops your skills in Linux commands, scripting, programming and software development.</p>
+<p><strong>Course level:</strong> Beginner to Advanced</p>
+<p><strong>Learning method:</strong> Theory, demonstrations, exercises and projects.</p>
+<p><strong>Requirements:</strong> An Android device, Termux and willingness to practise.</p>
+<div class="note">
+Use commands only on your own device or systems for which you have permission. This course focuses on responsible computing and development.
+</div>
+</div>
+
+<div class="card">
+<h2>Course Learning Outcomes</h2>
+<p>By the end of this course, students should be able to:</p>
+<ul>
+<li>Explain what Termux is and how it works.</li>
+<li>Use common Linux commands.</li>
+<li>Manage files and directories.</li>
+<li>Install and manage software packages.</li>
+<li>Write basic Bash scripts.</li>
+<li>Run Python and JavaScript programs.</li>
+<li>Use Git for version control.</li>
+<li>Understand basic networking and databases.</li>
+<li>Create simple projects using Termux.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Course Contents</h2>
+<div class="contents">
+<a href="#ch1">01. Introduction</a>
+<a href="#ch2">02. Installation</a>
+<a href="#ch3">03. Interface</a>
+<a href="#ch4">04. Linux Fundamentals</a>
+<a href="#ch5">05. Essential Commands</a>
+<a href="#ch6">06. File Management</a>
+<a href="#ch7">07. Package Management</a>
+<a href="#ch8">08. Text Editors</a>
+<a href="#ch9">09. Permissions</a>
+<a href="#ch10">10. Bash Scripting</a>
+<a href="#ch11">11. Variables and Input</a>
+<a href="#ch12">12. Conditions and Loops</a>
+<a href="#ch13">13. Installing Python</a>
+<a href="#ch14">14. Python Programming</a>
+<a href="#ch15">15. Git and GitHub</a>
+<a href="#ch16">16. SSH Fundamentals</a>
+<a href="#ch17">17. Networking</a>
+<a href="#ch18">18. Web Development</a>
+<a href="#ch19">19. Node.js</a>
+<a href="#ch20">20. Databases</a>
+<a href="#ch21">21. Automation</a>
+<a href="#ch22">22. Troubleshooting</a>
+<a href="#ch23">23. Practical Projects</a>
+<a href="#ch24">24. Final Examination</a>
+</div>
+</div>
+
+<section class="chapter" id="ch1">
+<span class="chapter-number">CHAPTER 01</span>
+<h2>Introduction to Termux</h2>
+<h3>1.1 What is Termux?</h3>
+<p>Termux is a terminal emulator and Linux environment for Android. It allows users to interact with a command-line interface and install many useful development tools.</p>
+<h3>1.2 What is a terminal?</h3>
+<p>A terminal is an interface where users enter text commands to communicate with a computer. Instead of selecting every operation using graphical buttons, users can enter instructions directly.</p>
+<h3>1.3 What can Termux do?</h3>
+<ul>
+<li>Run Linux command-line utilities.</li>
+<li>Write and execute scripts.</li>
+<li>Run programming languages such as Python.</li>
+<li>Manage software packages.</li>
+<li>Work with Git repositories.</li>
+<li>Support local web development.</li>
+</ul>
+<h3>1.4 Important terminology</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Terminal</td><td>Text-based interface for entering commands.</td></tr>
+<tr><td>Shell</td><td>Program that interprets commands.</td></tr>
+<tr><td>Command</td><td>Instruction given to the computer.</td></tr>
+<tr><td>Package</td><td>Software distributed for installation.</td></tr>
+<tr><td>Repository</td><td>A location containing software packages or project files.</td></tr>
+</table>
+<div class="exercise"><b>Exercise 1:</b> Define Termux, terminal and shell. List five things you can do with Termux.</div>
+</section>
+
+<section class="chapter" id="ch2">
+<span class="chapter-number">CHAPTER 02</span>
+<h2>Installing and Setting Up Termux</h2>
+<h3>2.1 Installation</h3>
+<p>Install Termux from a trusted distribution source. The official Termux project documentation explains supported installation methods and updates.</p>
+<h3>2.2 First update</h3>
+<pre>pkg update</pre>
+<p>This refreshes information about available packages.</p>
+<pre>pkg upgrade</pre>
+<p>This upgrades installed packages where updates are available.</p>
+<h3>2.3 Check the environment</h3>
+<pre>whoami
+pwd
+uname -a</pre>
+<p>These commands display the current user, working directory and system information.</p>
+<h3>2.4 Storage access</h3>
+<pre>termux-setup-storage</pre>
+<p>This requests Android storage permission and creates convenient access to shared storage when permission is granted.</p>
+<div class="note">Only grant permissions you understand and need. Storage access is not the same as unrestricted access to the entire Android system.</div>
+<div class="exercise"><b>Exercise 2:</b> Install Termux, update packages and explain the purpose of each setup command.</div>
+</section>
+
+<section class="chapter" id="ch3">
+<span class="chapter-number">CHAPTER 03</span>
+<h2>Understanding the Termux Interface</h2>
+<h3>3.1 Command prompt</h3>
+<p>The prompt indicates that the shell is ready to receive an instruction.</p>
+<h3>3.2 Entering a command</h3>
+<p>Type a command and press Enter. The shell processes it and displays output where appropriate.</p>
+<pre>echo "Welcome to JAICHA WEB"</pre>
+<h3>3.3 Useful keyboard shortcuts</h3>
+<table>
+<tr><th>Shortcut</th><th>Function</th></tr>
+<tr><td>CTRL + C</td><td>Interrupt a running command.</td></tr>
+<tr><td>CTRL + L</td><td>Clear the visible terminal screen.</td></tr>
+<tr><td>Arrow Up</td><td>Recall a previous command.</td></tr>
+<tr><td>Arrow Down</td><td>Move forward through command history.</td></tr>
+</table>
+<h3>3.4 Command structure</h3>
+<pre>ls -l</pre>
+<p><code>ls</code> is the command, while <code>-l</code> is an option that requests a detailed listing.</p>
+<div class="exercise"><b>Exercise 3:</b> Display a welcome message, clear the screen and explain the purpose of Enter and CTRL + C.</div>
+</section>
+
+<section class="chapter" id="ch4">
+<span class="chapter-number">CHAPTER 04</span>
+<h2>Linux Fundamentals</h2>
+<h3>4.1 What is Linux?</h3>
+<p>Linux is a family of operating systems built around the Linux kernel. Many servers, computers and embedded devices use Linux.</p>
+<h3>4.2 Filesystem structure</h3>
+<p>Linux organizes files and directories in a hierarchical structure. A directory can contain files and other directories.</p>
+<h3>4.3 Absolute and relative paths</h3>
+<p>An absolute path describes a location from the filesystem root. A relative path describes a location in relation to the current directory.</p>
+<pre>pwd
+ls
+cd ..
+cd ~</pre>
+<ul>
+<li><code>..</code> refers to the parent directory.</li>
+<li><code>~</code> refers to the user's home directory.</li>
+</ul>
+<h3>4.4 Case sensitivity</h3>
+<p>Linux filenames are generally case-sensitive. For example, <code>Lesson.txt</code> and <code>lesson.txt</code> can be different files.</p>
+<div class="exercise"><b>Exercise 4:</b> Explain the difference between an absolute path and a relative path. Give an example of each.</div>
+</section>
+
+<section class="chapter" id="ch5">
+<span class="chapter-number">CHAPTER 05</span>
+<h2>Essential Termux Commands</h2>
+<table>
+<tr><th>Command</th><th>Purpose</th></tr>
+<tr><td><code>pwd</code></td><td>Print current directory.</td></tr>
+<tr><td><code>ls</code></td><td>List directory contents.</td></tr>
+<tr><td><code>ls -la</code></td><td>Show detailed listing including hidden files.</td></tr>
+<tr><td><code>cd</code></td><td>Change directory.</td></tr>
+<tr><td><code>mkdir</code></td><td>Create a directory.</td></tr>
+<tr><td><code>touch</code></td><td>Create an empty file or update its timestamp.</td></tr>
+<tr><td><code>cat</code></td><td>Display file contents.</td></tr>
+<tr><td><code>echo</code></td><td>Display text or variable values.</td></tr>
+<tr><td><code>cp</code></td><td>Copy files or directories.</td></tr>
+<tr><td><code>mv</code></td><td>Move or rename files.</td></tr>
+<tr><td><code>rm</code></td><td>Remove files.</td></tr>
+<tr><td><code>date</code></td><td>Display date and time.</td></tr>
+<tr><td><code>whoami</code></td><td>Display current user.</td></tr>
+<tr><td><code>history</code></td><td>Display command history.</td></tr>
+<tr><td><code>clear</code></td><td>Clear visible terminal output.</td></tr>
+</table>
+<h3>5.1 Practical demonstration</h3>
+<pre>echo "My first Termux lesson"
+date
+whoami
+pwd
+ls -la</pre>
+<div class="exercise"><b>Exercise 5:</b> Run at least ten commands from the table and record their outputs.</div>
+</section>
+
+<section class="chapter" id="ch6">
+<span class="chapter-number">CHAPTER 06</span>
+<h2>File and Directory Management</h2>
+<h3>6.1 Creating directories</h3>
+<pre>mkdir school
+mkdir projects</pre>
+<h3>6.2 Creating files</h3>
+<pre>touch lesson.txt
+touch notes.txt</pre>
+<h3>6.3 Moving between directories</h3>
+<pre>cd school
+pwd
+cd ..</pre>
+<h3>6.4 Writing and reading content</h3>
+<pre>echo "Learning Linux" > lesson.txt
+cat lesson.txt</pre>
+<p>The <code>&gt;</code> operator writes output to a file, replacing its existing contents. The <code>&gt;&gt;</code> operator appends output.</p>
+<pre>echo "Second lesson" >> lesson.txt
+cat lesson.txt</pre>
+<h3>6.5 Copying and renaming</h3>
+<pre>cp lesson.txt lesson-backup.txt
+mv lesson-backup.txt old-lesson.txt</pre>
+<h3>6.6 Removing files</h3>
+<pre>rm old-lesson.txt</pre>
+<div class="note">Check the path before using deletion commands. Avoid running broad commands such as recursive deletion unless you fully understand their effects.</div>
+<div class="exercise"><b>Exercise 6:</b> Create a folder named JAICHA, create two files inside it, write text into one file and make a backup copy.</div>
+</section>
+
+<section class="chapter" id="ch7">
+<span class="chapter-number">CHAPTER 07</span>
+<h2>Package Management</h2>
+<h3>7.1 What is a package manager?</h3>
+<p>A package manager installs, updates and removes software. Termux provides the <code>pkg</code> command as a convenient interface to package management.</p>
+<h3>7.2 Searching for packages</h3>
+<pre>pkg search python
+pkg search git</pre>
+<h3>7.3 Installing packages</h3>
+<pre>pkg install python
+pkg install git</pre>
+<h3>7.4 Other package operations</h3>
+<pre>pkg update
+pkg upgrade
+pkg list-installed
+pkg show python</pre>
+<p>Package availability can vary by repository and device environment.</p>
+<h3>7.5 Removing a package</h3>
+<pre>pkg uninstall package-name</pre>
+<p>Replace <code>package-name</code> with the actual package name.</p>
+<div class="exercise"><b>Exercise 7:</b> Search for Python and Git. Explain the difference between searching for and installing a package.</div>
+</section>
+
+<section class="chapter" id="ch8">
+<span class="chapter-number">CHAPTER 08</span>
+<h2>Text Editors: Nano and Vim</h2>
+<h3>8.1 Why use a text editor?</h3>
+<p>Text editors allow programmers to create and modify scripts, configuration files and source code.</p>
+<h3>8.2 Nano</h3>
+<pre>pkg install nano
+nano lesson.txt</pre>
+<p>Useful Nano shortcuts:</p>
+<ul>
+<li>CTRL + O: save the file.</li>
+<li>Enter: confirm the filename.</li>
+<li>CTRL + X: exit Nano.</li>
+<li>CTRL + W: search within the file.</li>
+</ul>
+<h3>8.3 Vim</h3>
+<pre>pkg install vim
+vim lesson.txt</pre>
+<p>Vim has modes. Press <code>i</code> to enter insert mode. Press ESC to leave insert mode. Type <code>:wq</code> and press Enter to save and quit.</p>
+<div class="exercise"><b>Exercise 8:</b> Create a text file using Nano, add three lines and save it.</div>
+</section>
+
+<section class="chapter" id="ch9">
+<span class="chapter-number">CHAPTER 09</span>
+<h2>File Permissions</h2>
+<h3>9.1 What are permissions?</h3>
+<p>Permissions define which operations users can perform on files and directories.</p>
+<ul>
+<li>Read (r): view file contents.</li>
+<li>Write (w): modify file contents.</li>
+<li>Execute (x): run an executable file or access a directory.</li>
+</ul>
+<h3>9.2 Permission groups</h3>
+<p>Permissions are commonly described for the owner, group and others.</p>
+<pre>ls -l
+chmod 644 lesson.txt</pre>
+<p>In the numeric permission system, read is 4, write is 2 and execute is 1. Therefore, 6 means read plus write, while 4 means read only.</p>
+<h3>9.3 Inspecting permissions</h3>
+<pre>ls -l lesson.txt</pre>
+<div class="note">Android and Termux storage restrictions can affect how normal Linux permissions behave on shared storage.</div>
+<div class="exercise"><b>Exercise 9:</b> Explain read, write and execute permissions. Interpret the permission number 644.</div>
+</section>
+
+<section class="chapter" id="ch10">
+<span class="chapter-number">CHAPTER 10</span>
+<h2>Bash Scripting</h2>
+<h3>10.1 What is Bash?</h3>
+<p>Bash is a command-line shell and scripting language. A Bash script is a text file containing instructions executed by Bash.</p>
+<h3>10.2 First script</h3>
+<p>Create a file called <code>hello.sh</code> using Nano.</p>
+<pre>#!/data/data/com.termux/files/usr/bin/bash
+echo "Welcome to JAICHA WEB"
+echo "Learning Bash scripting"</pre>
+<h3>10.3 Run the script</h3>
+<pre>bash hello.sh</pre>
+<h3>10.4 Comments</h3>
+<pre># This is a comment
+echo "This is an instruction"</pre>
+<p>Comments explain code and are not executed as ordinary commands.</p>
+<div class="exercise"><b>Exercise 10:</b> Create a Bash script that displays your name, school and course title.</div>
+</section>
+
+<section class="chapter" id="ch11">
+<span class="chapter-number">CHAPTER 11</span>
+<h2>Variables and User Input</h2>
+<h3>11.1 Variables</h3>
+<p>A variable stores a value that can be used later in a script.</p>
+<pre>name="Student"
+course="Termux"
+echo "$name is learning $course"</pre>
+<p>Do not put spaces around the equals sign when assigning a Bash variable.</p>
+<h3>11.2 Getting user input</h3>
+<pre>echo "Enter your name:"
+read name
+echo "Welcome, $name"</pre>
+<h3>11.3 Arithmetic</h3>
+<pre>a=10
+b=5
+sum=$((a + b))
+echo "Sum: $sum"</pre>
+<div class="exercise"><b>Exercise 11:</b> Write a Bash program that asks for two whole numbers and displays their sum.</div>
+</section>
+
+<section class="chapter" id="ch12">
+<span class="chapter-number">CHAPTER 12</span>
+<h2>Conditions and Loops</h2>
+<h3>12.1 Conditions</h3>
+<p>Conditions allow a program to choose what to do depending on whether a test is true or false.</p>
+<pre>marks=75
+
+if [ "$marks" -ge 50 ]; then
+ echo "Pass"
+else
+ echo "Try again"
+fi</pre>
+<h3>12.2 Comparison operators</h3>
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td>-eq</td><td>Equal to</td></tr>
+<tr><td>-ne</td><td>Not equal to</td></tr>
+<tr><td>-gt</td><td>Greater than</td></tr>
+<tr><td>-lt</td><td>Less than</td></tr>
+<tr><td>-ge</td><td>Greater than or equal to</td></tr>
+<tr><td>-le</td><td>Less than or equal to</td></tr>
+</table>
+<h3>12.3 For loop</h3>
+<pre>for number in 1 2 3 4 5
+do
+ echo "$number"
+done</pre>
+<h3>12.4 While loop</h3>
+<pre>number=1
+while [ "$number" -le 5 ]
+do
+ echo "$number"
+ number=$((number + 1))
+done</pre>
+<div class="exercise"><b>Exercise 12:</b> Create a program that checks whether a number is greater than, less than or equal to 100.</div>
+</section>
+
+<section class="chapter" id="ch13">
+<span class="chapter-number">CHAPTER 13</span>
+<h2>Installing Python in Termux</h2>
+<h3>13.1 What is Python?</h3>
+<p>Python is a high-level, general-purpose programming language known for readable syntax. It is used in automation, data processing, web development and many other fields.</p>
+<h3>13.2 Installation</h3>
+<pre>pkg update
+pkg install python</pre>
+<h3>13.3 Check the installation</h3>
+<pre>python --version</pre>
+<h3>13.4 Open the Python interpreter</h3>
+<pre>python</pre>
+<p>At the Python prompt, type:</p>
+<pre>print("Hello from Termux")</pre>
+<p>Exit with:</p>
+<pre>exit()</pre>
+<div class="exercise"><b>Exercise 13:</b> Install Python, check its version and display a message using the Python interpreter.</div>
+</section>
+
+<section class="chapter" id="ch14">
+<span class="chapter-number">CHAPTER 14</span>
+<h2>Python Programming in Termux</h2>
+<h3>14.1 Variables and data types</h3>
+<pre>name = "Amina"
+age = 17
+score = 85.5
+is_student = True
+
+print(name)
+print(age)
+print(score)
+print(is_student)</pre>
+<h3>14.2 Input and output</h3>
+<pre>name = input("Enter your name: ")
+print("Welcome", name)</pre>
+<h3>14.3 Conditions</h3>
+<pre>marks = 75
+
+if marks >= 50:
+    print("Pass")
+else:
+    print("Fail")</pre>
+<h3>14.4 Loops</h3>
+<pre>for number in range(1, 6):
+    print(number)</pre>
+<h3>14.5 Functions</h3>
+<pre>def greet(name):
+    print("Hello", name)
+
+greet("Student")</pre>
+<h3>14.6 Running a Python file</h3>
+<p>Create <code>program.py</code>, save Python code inside it and execute:</p>
+<pre>python program.py</pre>
+<div class="exercise"><b>Exercise 14:</b> Write a Python program that requests two numbers and displays their sum, difference and product.</div>
+</section>
+
+<section class="chapter" id="ch15">
+<span class="chapter-number">CHAPTER 15</span>
+<h2>Git and GitHub</h2>
+<h3>15.1 What is Git?</h3>
+<p>Git is a version-control system. It records changes to files so developers can understand and manage project history.</p>
+<h3>15.2 What is GitHub?</h3>
+<p>GitHub is an online platform for hosting Git repositories and collaborating on software projects.</p>
+<h3>15.3 Install Git</h3>
+<pre>pkg install git
+git --version</pre>
+<h3>15.4 Configure your identity</h3>
+<pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</pre>
+<p>Use an email address you control. These settings label commits; they do not log you into GitHub.</p>
+<h3>15.5 Basic Git workflow</h3>
+<pre>mkdir git-practice
+cd git-practice
+git init
+echo "My first project" > README.md
+git status
+git add README.md
+git commit -m "First commit"</pre>
+<div class="exercise"><b>Exercise 15:</b> Initialize a local Git repository and create your first commit.</div>
+</section>
+
+<section class="chapter" id="ch16">
+<span class="chapter-number">CHAPTER 16</span>
+<h2>SSH Fundamentals</h2>
+<h3>16.1 What is SSH?</h3>
+<p>SSH stands for Secure Shell. It is a protocol for securely connecting to and managing remote computers over a network.</p>
+<h3>16.2 Install OpenSSH</h3>
+<pre>pkg install openssh
+ssh -V</pre>
+<h3>16.3 Understanding SSH connections</h3>
+<p>An SSH connection normally identifies a remote account and host. Authentication may use a password or cryptographic keys, depending on the server configuration.</p>
+<h3>16.4 Responsible use</h3>
+<p>Use SSH only with systems for which you have permission. Keep private keys secret and verify the identity of remote hosts.</p>
+<div class="exercise"><b>Exercise 16:</b> Explain SSH, authentication and the purpose of a private key.</div>
+</section>
+
+<section class="chapter" id="ch17">
+<span class="chapter-number">CHAPTER 17</span>
+<h2>Networking Fundamentals</h2>
+<h3>17.1 What is a network?</h3>
+<p>A network is a group of connected devices that communicate and exchange information.</p>
+<h3>17.2 Important concepts</h3>
+<ul>
+<li>IP address: a numerical address used to identify a network interface.</li>
+<li>DNS: translates domain names into network addresses.</li>
+<li>Router: forwards network traffic between networks.</li>
+<li>Protocol: a set of rules for communication.</li>
+<li>HTTPS: encrypted web communication using HTTP over TLS.</li>
+</ul>
+<h3>17.3 Basic connectivity test</h3>
+<pre>pkg install curl
+curl -I https://example.com</pre>
+<p>This requests HTTP response headers from an example website.</p>
+<h3>17.4 Understanding the result</h3>
+<p>A response status code indicates the result of an HTTP request. For example, a successful response and a missing page produce different status codes.</p>
+<div class="exercise"><b>Exercise 17:</b> Explain the difference between DNS and an IP address. Describe what HTTPS does.</div>
+</section>
+
+<section class="chapter" id="ch18">
+<span class="chapter-number">CHAPTER 18</span>
+<h2>Web Development with Termux</h2>
+<h3>18.1 What is web development?</h3>
+<p>Web development is the process of creating websites and web applications.</p>
+<ul>
+<li>HTML defines page structure.</li>
+<li>CSS controls appearance and layout.</li>
+<li>JavaScript adds behaviour and interactivity.</li>
+</ul>
+<h3>18.2 Create a project</h3>
+<pre>mkdir website
+cd website
+touch index.html</pre>
+<h3>18.3 Write your first page</h3>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello Termux&lt;/h1&gt;
+  &lt;p&gt;My first webpage.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h3>18.4 Run a local development server</h3>
+<p>One option is Python's built-in HTTP server. Run it from the folder containing your HTML file:</p>
+<pre>python -m http.server 8000</pre>
+<p>Then open <code>http://127.0.0.1:8000</code> in a browser on the same device. Stop the server with CTRL + C.</p>
+<div class="exercise"><b>Exercise 18:</b> Create a webpage with a heading, paragraph, image and link. View it using a local development server.</div>
+</section>
+
+<section class="chapter" id="ch19">
+<span class="chapter-number">CHAPTER 19</span>
+<h2>Node.js and npm</h2>
+<h3>19.1 What is Node.js?</h3>
+<p>Node.js is a JavaScript runtime that allows JavaScript programs to run outside a web browser.</p>
+<h3>19.2 What is npm?</h3>
+<p>npm is a package manager commonly used with Node.js projects.</p>
+<h3>19.3 Installation</h3>
+<pre>pkg install nodejs
+node --version
+npm --version</pre>
+<h3>19.4 First JavaScript program</h3>
+<pre>node</pre>
+<p>At the Node.js prompt:</p>
+<pre>console.log("Hello from Node.js")</pre>
+<p>Exit with <code>.exit</code>.</p>
+<h3>19.5 Running a file</h3>
+<p>Create <code>app.js</code> containing:</p>
+<pre>console.log("JAICHA WEB");
+console.log("Learning JavaScript");</pre>
+<p>Run it using:</p>
+<pre>node app.js</pre>
+<div class="exercise"><b>Exercise 19:</b> Install Node.js and create a JavaScript file that displays three messages.</div>
+</section>
+
+<section class="chapter" id="ch20">
+<span class="chapter-number">CHAPTER 20</span>
+<h2>Database Fundamentals</h2>
+<h3>20.1 What is a database?</h3>
+<p>A database is an organized collection of information. Applications use databases to store and retrieve data.</p>
+<h3>20.2 Important terms</h3>
+<ul>
+<li>Table: organizes related data into rows and columns.</li>
+<li>Record: one row of information.</li>
+<li>Field: one column or attribute.</li>
+<li>Query: an instruction to retrieve or modify data.</li>
+<li>Primary key: a field used to identify records uniquely.</li>
+</ul>
+<h3>20.3 SQLite</h3>
+<p>SQLite is a lightweight relational database engine.</p>
+<pre>pkg install sqlite
+sqlite3 school.db</pre>
+<h3>20.4 Create a table</h3>
+<pre>CREATE TABLE students (
+ id INTEGER PRIMARY KEY,
+ name TEXT
+);</pre>
+<h3>20.5 Insert and retrieve data</h3>
+<pre>INSERT INTO students (name)
+VALUES ('Student One');
+
+SELECT * FROM students;</pre>
+<p>Exit SQLite using <code>.quit</code>.</p>
+<div class="exercise"><b>Exercise 20:</b> Create a table called subjects with an ID and subject name. Insert two records and display them.</div>
+</section>
+
+<section class="chapter" id="ch21">
+<span class="chapter-number">CHAPTER 21</span>
+<h2>Automation</h2>
+<h3>21.1 What is automation?</h3>
+<p>Automation uses scripts or software to perform repetitive tasks with less manual work.</p>
+<h3>21.2 Creating a project setup script</h3>
+<pre>#!/data/data/com.termux/files/usr/bin/bash
+
+mkdir -p myproject
+touch myproject/index.html
+touch myproject/style.css
+touch myproject/app.js
+
+echo "Project structure created"</pre>
+<h3>21.3 Running the script</h3>
+<p>Save it as <code>setup.sh</code>, then run:</p>
+<pre>bash setup.sh</pre>
+<h3>21.4 Why automate?</h3>
+<ul>
+<li>Save time on repeated tasks.</li>
+<li>Reduce repetitive manual work.</li>
+<li>Make project setup consistent.</li>
+<li>Improve workflow organization.</li>
+</ul>
+<div class="exercise"><b>Exercise 21:</b> Write a script that creates folders for HTML, CSS and JavaScript lessons.</div>
+</section>
+
+<section class="chapter" id="ch22">
+<span class="chapter-number">CHAPTER 22</span>
+<h2>Troubleshooting</h2>
+<h3>22.1 What is troubleshooting?</h3>
+<p>Troubleshooting is a systematic process of finding the cause of a problem and correcting it.</p>
+<h3>22.2 Common problems</h3>
+<table>
+<tr><th>Problem</th><th>Possible check</th></tr>
+<tr><td>Command not found</td><td>Check spelling and whether the package is installed.</td></tr>
+<tr><td>Permission denied</td><td>Check file permissions and access rights.</td></tr>
+<tr><td>Package installation fails</td><td>Check internet connection and repository configuration.</td></tr>
+<tr><td>File not found</td><td>Check current directory and filename.</td></tr>
+<tr><td>Script does not run</td><td>Check syntax and interpreter.</td></tr>
+</table>
+<h3>22.3 Useful diagnostic commands</h3>
+<pre>pwd
+ls -la
+whoami
+python --version
+git --version</pre>
+<h3>22.4 A good troubleshooting method</h3>
+<ol>
+<li>Read the complete error message.</li>
+<li>Identify the command that failed.</li>
+<li>Check the current directory and filename.</li>
+<li>Check whether the required software is installed.</li>
+<li>Make one correction at a time.</li>
+<li>Repeat the test and record the result.</li>
+</ol>
+<div class="exercise"><b>Exercise 22:</b> Explain why a command might return "command not found" and give two ways to investigate.</div>
+</section>
+
+<section class="chapter" id="ch23">
+<span class="chapter-number">CHAPTER 23</span>
+<h2>Practical Projects</h2>
+<h3>Project 1: Student Directory Organizer</h3>
+<p>Goal: Create an organized directory structure for learning materials.</p>
+<pre>mkdir -p school/Physics
+mkdir -p school/Chemistry
+mkdir -p school/Mathematics
+mkdir -p school/Computer</pre>
+<h3>Project 2: Bash Greeting Program</h3>
+<pre>#!/data/data/com.termux/files/usr/bin/bash
+echo "Enter your name:"
+read name
+echo "Welcome to JAICHA WEB, $name"</pre>
+<h3>Project 3: Python Calculator</h3>
+<pre>a = float(input("First number: "))
+b = float(input("Second number: "))
+
+print("Sum:", a + b)
+print("Difference:", a - b)
+print("Product:", a * b)
+
+if b != 0:
+    print("Division:", a / b)
+else:
+    print("Division by zero is not allowed")</pre>
+<h3>Project 4: Personal Webpage</h3>
+<p>Create an HTML page introducing yourself as a student. Include a title, heading, paragraph and a list of your learning goals.</p>
+<h3>Project submission requirements</h3>
+<ul>
+<li>Submit your source code.</li>
+<li>Explain what each project does.</li>
+<li>Include evidence that the project runs.</li>
+<li>Describe one problem you encountered and how you solved it.</li>
+</ul>
+<div class="exercise"><b>Final practical assignment:</b> Complete all four projects and organize them inside one main folder named JAICHA-PROJECTS.</div>
+</section>
+
+<section class="chapter" id="ch24">
+<span class="chapter-number">CHAPTER 24</span>
+<h2>Final Examination</h2>
+<p><strong>Instructions:</strong> Answer all 20 questions. Each question carries one mark. Select one answer for every question.</p>
+
+<form id="exam">
+
+<div class="question">
+<p>1. What is Termux?</p>
+<label><input type="radio" name="q1" value="a"> A photo editor</label>
+<label><input type="radio" name="q1" value="b"> A terminal emulator and Linux environment for Android</label>
+<label><input type="radio" name="q1" value="c"> A social network</label>
+</div>
+
+<div class="question">
+<p>2. Which command displays the current working directory?</p>
+<label><input type="radio" name="q2" value="a"> pwd</label>
+<label><input type="radio" name="q2" value="b"> touch</label>
+<label><input type="radio" name="q2" value="c"> echo</label>
+</div>
+
+<div class="question">
+<p>3. Which command creates a directory?</p>
+<label><input type="radio" name="q3" value="a"> cat</label>
+<label><input type="radio" name="q3" value="b"> mkdir</label>
+<label><input type="radio" name="q3" value="c"> whoami</label>
+</div>
+
+<div class="question">
+<p>4. What does the command ls do?</p>
+<label><input type="radio" name="q4" value="a"> Lists directory contents</label>
+<label><input type="radio" name="q4" value="b"> Installs Python</label>
+<label><input type="radio" name="q4" value="c"> Changes passwords</label>
+</div>
+
+<div class="question">
+<p>5. Which command updates package information?</p>
+<label><input type="radio" name="q5" value="a"> pkg update</label>
+<label><input type="radio" name="q5" value="b"> pkg remove</label>
+<label><input type="radio" name="q5" value="c"> pkg clear</label>
+</div>
+
+<div class="question">
+<p>6. Which command installs Python in Termux?</p>
+<label><input type="radio" name="q6" value="a"> python remove</label>
+<label><input type="radio" name="q6" value="b"> pkg install python</label>
+<label><input type="radio" name="q6" value="c"> mkdir python</label>
+</div>
+
+<div class="question">
+<p>7. Which command opens a file using Nano?</p>
+<label><input type="radio" name="q7" value="a"> nano lesson.txt</label>
+<label><input type="radio" name="q7" value="b"> open nano</label>
+<label><input type="radio" name="q7" value="c"> file nano</label>
+</div>
+
+<div class="question">
+<p>8. What does CTRL + C commonly do in the terminal?</p>
+<label><input type="radio" name="q8" value="a"> Interrupts a running command</label>
+<label><input type="radio" name="q8" value="b"> Installs a package</label>
+<label><input type="radio" name="q8" value="c"> Creates a directory</label>
+</div>
+
+<div class="question">
+<p>9. What does the command cp do?</p>
+<label><input type="radio" name="q9" value="a"> Copy files</label>
+<label><input type="radio" name="q9" value="b"> Display time</label>
+<label><input type="radio" name="q9" value="c"> Change user</label>
+</div>
+
+<div class="question">
+<p>10. What does chmod manage?</p>
+<label><input type="radio" name="q10" value="a"> File permissions</label>
+<label><input type="radio" name="q10" value="b"> Internet speed</label>
+<label><input type="radio" name="q10" value="c"> Screen brightness</label>
+</div>
+
+<div class="question">
+<p>11. Which symbol starts a Bash comment?</p>
+<label><input type="radio" name="q11" value="a"> #</label>
+<label><input type="radio" name="q11" value="b"> @</label>
+<label><input type="radio" name="q11" value="c"> $</label>
+</div>
+
+<div class="question">
+<p>12. Which Bash command reads user input?</p>
+<label><input type="radio" name="q12" value="a"> read</label>
+<label><input type="radio" name="q12" value="b"> mkdir</label>
+<label><input type="radio" name="q12" value="c"> pwd</label>
+</div>
+
+<div class="question">
+<p>13. What is the purpose of a loop?</p>
+<label><input type="radio" name="q13" value="a"> Repeat instructions</label>
+<label><input type="radio" name="q13" value="b"> Delete all files</label>
+<label><input type="radio" name="q13" value="c"> Change device model</label>
+</div>
+
+<div class="question">
+<p>14. What is Python?</p>
+<label><input type="radio" name="q14" value="a"> A programming language</label>
+<label><input type="radio" name="q14" value="b"> A database only</label>
+<label><input type="radio" name="q14" value="c"> A phone charger</label>
+</div>
+
+<div class="question">
+<p>15. What is Git mainly used for?</p>
+<label><input type="radio" name="q15" value="a"> Version control</label>
+<label><input type="radio" name="q15" value="b"> Drawing images</label>
+<label><input type="radio" name="q15" value="c"> Playing music</label>
+</div>
+
+<div class="question">
+<p>16. What does SSH stand for?</p>
+<label><input type="radio" name="q16" value="a"> Secure Shell</label>
+<label><input type="radio" name="q16" value="b"> Simple Screen Host</label>
+<label><input type="radio" name="q16" value="c"> System Storage Help</label>
+</div>
+
+<div class="question">
+<p>17. What is DNS used for?</p>
+<label><input type="radio" name="q17" value="a"> Translating domain names into network addresses</label>
+<label><input type="radio" name="q17" value="b"> Editing photographs</label>
+<label><input type="radio" name="q17" value="c"> Creating folders</label>
+</div>
+
+<div class="question">
+<p>18. Which technology defines the structure of a webpage?</p>
+<label><input type="radio" name="q18" value="a"> HTML</label>
+<label><input type="radio" name="q18" value="b"> SQL</label>
+<label><input type="radio" name="q18" value="c"> Bash</label>
+</div>
+
+<div class="question">
+<p>19. What is a database?</p>
+<label><input type="radio" name="q19" value="a"> An organized collection of information</label>
+<label><input type="radio" name="q19" value="b"> A keyboard shortcut</label>
+<label><input type="radio" name="q19" value="c"> A text editor</label>
+</div>
+
+<div class="question">
+<p>20. Which command starts Python's built-in HTTP server on port 8000?</p>
+<label><input type="radio" name="q20" value="a"> python -m http.server 8000</label>
+<label><input type="radio" name="q20" value="b"> git start 8000</label>
+<label><input type="radio" name="q20" value="c"> pkg open server</label>
+</div>
+
+<button type="button" onclick="markExam()">Submit Examination</button>
+<button type="reset" onclick="document.getElementById('result').innerHTML=''">Reset Examination</button>
+</form>
+
+<div id="result" class="result" aria-live="polite"></div>
+</section>
+
+<div class="card">
+<h2>Course Completion</h2>
+<p>You have reached the end of the JAICHA WEB Termux Complete Course.</p>
+<p>Review all chapters, complete practical exercises and submit the final examination.</p>
+<p><strong>Keep practising. Learning programming requires consistency.</strong></p>
+<a class="back" href="../dashboard.html">← Return to Student Dashboard</a>
+</div>
+
+</div>
+
+<footer>
+<p>JAICHA WEB | Learn. Practice. Build.</p>
+<p>Termux Complete Course</p>
+</footer>
+
+<script>
+function markExam(){
+ const answers={
+ q1:"b",q2:"a",q3:"b",q4:"a",q5:"a",
+ q6:"b",q7:"a",q8:"a",q9:"a",q10:"a",
+ q11:"a",q12:"a",q13:"a",q14:"a",q15:"a",
+ q16:"a",q17:"a",q18:"a",q19:"a",q20:"a"
+ };
+
+ let score=0;
+ let unanswered=0;
+
+ for(const question in answers){
+  const selected=document.querySelector(
+   'input[name="'+question+'"]:checked'
+  );
+  if(!selected){
+   unanswered++;
+  }else if(selected.value===answers[question]){
+   score++;
+  }
+ }
+
+ const result=document.getElementById("result");
+
+ if(unanswered>0){
+  result.innerHTML="<h3>Examination incomplete</h3>"+
+  "Please answer all questions. Unanswered: "+unanswered;
+  result.scrollIntoView({behavior:"smooth"});
+  return;
+ }
+
+ const percentage=(score/20)*100;
+ const status=score>=10?"PASSED":"NOT PASSED";
+
+ result.innerHTML=
+ "<h3>EXAMINATION RESULT</h3>"+
+ "<p>Score: <strong>"+score+"/20</strong></p>"+
+ "<p>Percentage: <strong>"+percentage+"%</strong></p>"+
+ "<p>Status: <strong>"+status+"</strong></p>"+
+ (score>=10?
+ "Congratulations! Keep developing your skills.":
+ "Review the course chapters and try again.");
+
+ result.scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA WEB | Examination Centre</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:#fff;
+}
+header{
+ background:#080e19;
+ padding:22px 12px;
+ text-align:center;
+ border-bottom:2px solid #e5b84b;
+}
+header h1{color:#e5b84b;margin:5px}
+nav{margin-top:15px}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:8px;
+}
+main{
+ max-width:950px;
+ margin:auto;
+ padding:20px 14px;
+}
+h2,h3{color:#e5b84b}
+.card{
+ background:#1e293b;
+ padding:20px;
+ margin:18px 0;
+ border-radius:12px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ margin:9px 0 16px;
+ border:0;
+ border-radius:6px;
+}
+button{
+ background:#e5b84b;
+ color:#101827;
+ border:0;
+ padding:12px 20px;
+ border-radius:6px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.question{
+ padding:16px 0;
+ border-bottom:1px solid #475569;
+}
+.option{
+ display:block;
+ padding:10px;
+ margin:7px 0;
+ background:#273449;
+ border-radius:6px;
+ cursor:pointer;
+}
+.option input{width:auto;margin:0 8px 0 0}
+#timer{font-size:20px;color:#e5b84b;font-weight:bold}
+#result{font-size:20px;font-weight:bold}
+.correct{color:#4ade80}
+.wrong{color:#f87171}
+.hidden{display:none}
+footer{
+ text-align:center;
+ background:#080e19;
+ padding:20px;
+ margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>JAICHA WEB</h1>
+<p>Programming Learning and Examination Centre</p>
+<nav>
+<a href="index.html">Home</a>
+<a href="courses.html">Courses</a>
+<a href="exams.html">Examinations</a>
+<a href="about.html">About</a>
+</nav>
+</header>
+
+<main>
+
+<section class="card" id="setup">
+<h2>Examination Registration</h2>
+
+<label>Student Name</label>
+<input id="studentName" type="text" placeholder="Enter your full name">
+
+<label>Select Course</label>
+<select id="course" onchange="loadTopics()">
+<option value="">-- Select Course --</option>
+<option value="html">HTML</option>
+<option value="css">CSS</option>
+<option value="javascript">JavaScript</option>
+<option value="python">Python</option>
+</select>
+
+<label>Select Topic</label>
+<select id="topic">
+<option value="">-- Select Topic --</option>
+</select>
+
+<p><b>Examination instructions</b></p>
+<ul>
+<li>Each topic contains 10 questions.</li>
+<li>Each question carries 10 marks.</li>
+<li>Total marks: 100.</li>
+<li>Pass mark: 50%.</li>
+<li>Select one answer per question.</li>
+<li>Submit your answers when finished.</li>
+</ul>
+
+<button onclick="startExam()">START EXAMINATION</button>
+</section>
+
+<section class="card hidden" id="examSection">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+<h2 id="examHeading">Examination</h2>
+<div id="timer">20:00</div>
+</div>
+
+<p id="candidate"></p>
+<p id="progress"></p>
+
+<form id="examForm">
+<div id="questionContainer"></div>
+<button type="submit" id="submitButton">SUBMIT EXAMINATION</button>
+</form>
+</section>
+
+<section class="card hidden" id="resultSection">
+<h2>Examination Results</h2>
+<p id="resultName"></p>
+<p id="resultCourse"></p>
+<p id="resultTopic"></p>
+<p id="resultScore"></p>
+<p id="resultPercentage"></p>
+<p id="resultStatus"></p>
+
+<h3>Answer Review</h3>
+<div id="answerReview"></div>
+
+<button onclick="retryExam()">RETRY EXAMINATION</button>
+<button onclick="newExam()">CHOOSE ANOTHER TOPIC</button>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 JAICHA WEB | Programming Education</p>
+</footer>
+
+<script>
+
+// ===================================
+// JAICHA WEB QUESTION DATABASE
+// Each topic contains exactly 10 questions
+// ===================================
+
+const examDatabase = {
+
+html:{
+
+"HTML Fundamentals":[
+["What does HTML stand for?","HyperText Markup Language","HighText Machine Language","Hyper Transfer Main Language","Home Tool Markup Language"],
+["Which element is the root of an HTML document?","html","body","head","main"],
+["Which declaration identifies an HTML5 document?","<!DOCTYPE html>","<html5>","<doctype html>","<document>"],
+["Which element contains page metadata?","head","body","footer","section"],
+["Which element contains visible page content?","body","head","title","meta"],
+["Which element defines the page title shown in the browser tab?","title","h1","header","caption"],
+["Which attribute specifies the language of an HTML document?","lang","language","type","charset"],
+["Which element creates the largest standard heading?","h1","h6","heading","head"],
+["Which element creates a paragraph?","p","para","text","paragraph"],
+["Which element creates a line break?","br","lb","break","newline"]
+],
+
+"HTML Links and Images":[
+["Which element creates a hyperlink?","a","linktext","href","url"],
+["Which attribute specifies a hyperlink destination?","href","src","link","target"],
+["Which element displays an image?","img","image","picturetext","photo"],
+["Which attribute provides alternative image text?","alt","title","name","description"],
+["Which attribute specifies an image file?","src","href","alt","file"],
+["Which target value opens a link in a new tab?","_blank","_self","_newtab","_topwindow"],
+["Which element creates an unordered list?","ul","ol","li","list"],
+["Which element creates an ordered list?","ol","ul","li","order"],
+["Which element represents a list item?","li","item","listitem","ul"],
+["Which element creates a link to an email address?","a","email","mail","message"]
+],
+
+"HTML Forms and Tables":[
+["Which element creates an HTML form?","form","input","fieldset","table"],
+["Which element creates a text input?","input","textbox","text","field"],
+["Which input type hides entered characters?","password","text","hidden","email"],
+["Which element creates a drop-down list?","select","dropdown","optionlist","list"],
+["Which element creates an option in a select list?","option","item","choice","selectitem"],
+["Which element creates a table row?","tr","td","th","table-row"],
+["Which element creates a table header cell?","th","td","thead","header"],
+["Which element creates a normal table cell?","td","th","tr","cell"],
+["Which attribute connects a label to an input using its ID?","for","name","value","class"],
+["Which input type creates a selectable checkbox?","checkbox","radio","button","check"]
+]
+
+},
+
+css:{
+
+"CSS Fundamentals and Selectors":[
+["What does CSS stand for?","Cascading Style Sheets","Computer Style System","Creative Sheet Software","Colourful Style Syntax"],
+["Which element links an external CSS file?","link","stylefile","css","script"],
+["Which HTML attribute can contain inline CSS?","style","class","css","design"],
+["Which symbol selects an ID in CSS?","#",".","@","*"],
+["Which symbol selects a class in CSS?",".","#","&","$"],
+["Which selector selects all elements?","*","#",".","all"],
+["Which property changes text colour?","color","font-style","background","text-size"],
+["Which property changes the background colour?","background-color","font-color","text-background","colour"],
+["Which property changes the font size?","font-size","text-weight","font-height","size"],
+["Which property makes text bold?","font-weight","font-style","text-decoration","font-bold"]
+],
+
+"CSS Box Model and Styling":[
+["Which CSS property controls space outside an element?","margin","padding","border","width"],
+["Which property controls space inside an element?","padding","margin","outline","height"],
+["Which property creates a border?","border","outline-style","frame","edge"],
+["Which property rounds element corners?","border-radius","corner-style","round","radius"],
+["Which property controls an element's width?","width","size","length","horizontal"],
+["Which property controls an element's height?","height","size","vertical","length"],
+["Which value hides an element and removes its layout space?","display:none","visibility:hidden","opacity:0","display:block"],
+["Which property aligns text to the centre?","text-align:center","align:center","font-align:center","position:center"],
+["Which property adds a shadow around a box?","box-shadow","text-shadow","shadow-box","border-shadow"],
+["Which value makes an element's width include padding and border?","border-box","content-box","padding-box","outer-box"]
+],
+
+"CSS Layout and Responsive Design":[
+["Which layout system is one-dimensional?","Flexbox","Grid","Table","Float"],
+["Which layout system supports rows and columns?","CSS Grid","Flexbox only","Inline","Text flow"],
+["Which property activates Flexbox?","display:flex","position:flex","layout:flex","flex:display"],
+["Which property controls the main-axis alignment in Flexbox?","justify-content","align-items","text-align","float"],
+["Which property aligns Flexbox items on the cross axis?","align-items","justify-content","vertical-text","float"],
+["Which property changes the positioning method?","position","display","float","align"],
+["Which position value keeps an element fixed to the viewport?","fixed","static","relative","normal"],
+["Which CSS feature applies styles based on screen conditions?","media queries","keyframes","variables","selectors"],
+["Which unit is relative to the root font size?","rem","px","cm","pt"],
+["Which property controls whether content overflows an element?","overflow","display","visibility","position"]
+]
+
+},
+
+javascript:{
+
+"JavaScript Fundamentals":[
+["Which HTML element loads JavaScript?","script","javascript","code","program"],
+["Which keyword declares a block-scoped variable?","let","varonly","define","integer"],
+["Which keyword declares a constant?","const","constant","fixed","static"],
+["Which method writes a message to the browser console?","console.log()","print()","echo()","write.console()"],
+["Which symbol represents assignment?","=","===","!==","<="],
+["Which operator checks strict equality?","===","=","!=","=>"],
+["Which value represents no assigned value?","undefined","empty","zero","false"],
+["Which function converts a value to a number?","Number()","String()","Boolean()","Text()"],
+["Which symbol starts a single-line JavaScript comment?","//","<!--","#","**"],
+["Which keyword creates a function?","function","def","method","create"]
+],
+
+"JavaScript Conditions and Loops":[
+["Which statement performs a condition check?","if","repeat","check","when"],
+["Which keyword handles an alternative condition?","else","otherwise","then","next"],
+["Which loop runs while a condition is true?","while","repeat","until","foreach"],
+["Which loop is commonly used for a counted sequence?","for","if","switch","try"],
+["Which statement exits a loop?","break","stoploop","exit","end"],
+["Which statement skips to the next loop iteration?","continue","skipall","nextloop","pass"],
+["Which operator means logical AND?","&&","||","!","&="],
+["Which operator means logical OR?","||","&&","!","|="],
+["Which statement selects between multiple cases?","switch","select","choose","caseonly"],
+["Which keyword begins a conditional alternative?","else if","elseifonly","elif","otherwise"]
+],
+
+"JavaScript Functions and DOM":[
+["What does DOM stand for?","Document Object Model","Data Object Method","Digital Order Model","Document Online Module"],
+["Which method selects an element by its ID?","getElementById()","getByClass()","selectId()","findElement()"],
+["Which method selects the first matching CSS selector?","querySelector()","getFirst()","selectFirst()","findSelector()"],
+["Which property changes an element's text content?","textContent","innerStyle","textValue","contentText"],
+["Which method attaches an event handler?","addEventListener()","addEvent()","attachAction()","listen()"],
+["Which event occurs when a button is clicked?","click","hover","submitonly","press"],
+["Which keyword returns a value from a function?","return","send","output","give"],
+["Which method adds an item to the end of an array?","push()","pop()","shift()","join()"],
+["Which method removes the last array item?","pop()","push()","slice()","map()"],
+["Which property gives the number of array items?","length","size()","count()","total"]
+]
+
+},
+
+python:{
+
+"Python Fundamentals":[
+["Which file extension is used for Python files?",".py",".html",".css",".js"],
+["Which function displays output in Python?","print()","echo()","show()","display()"],
+["Which symbol starts a Python comment?","#","//","<!--","**"],
+["Which keyword defines a function?","def","function","define","fun"],
+["Which data type stores whole numbers?","int","str","float","bool"],
+["Which data type stores text?","str","int","bool","float"],
+["Which value represents a Boolean true value?","True","true","YES","1true"],
+["Which function gets input from a user?","input()","read()","get()","scan()"],
+["Which operator performs multiplication?","*","x","%","//"],
+["Which function returns the data type of a value?","type()","typeof()","datatype()","classof()"]
+],
+
+"Python Conditions and Loops":[
+["Which keyword begins a condition?","if","when","check","condition"],
+["Which keyword provides an alternative condition?","elif","else if","elseif","otherwise if"],
+["Which keyword handles the alternative branch?","else","otherwise","then","next"],
+["Which loop iterates over a sequence?","for","if","switch","case"],
+["Which loop repeats while a condition is true?","while","for each","repeat","until"],
+["Which function generates a sequence of numbers?","range()","sequence()","numbers()","listnumbers()"],
+["Which statement stops a loop?","break","stop","end","exitloop"],
+["Which statement skips the current loop iteration?","continue","skip","passloop","next"],
+["Which operator checks equality?","==","=","===","!="],
+["Which keyword combines two conditions logically?","and","plus","also","with"]
+],
+
+"Python Functions and Collections":[
+["Which keyword sends a value back from a function?","return","send","output","print"],
+["Which brackets create a list?","[]","{}","()","<>"],
+["Which brackets create a tuple?","()","[]","{}","<>"],
+["Which structure stores key-value pairs?","dictionary","list","tuple","string"],
+["Which method adds an item to a list?","append()","addlast()","insertend()","push()"],
+["Which function returns the number of items in a collection?","len()","countall()","size()","total()"],
+["Which method removes an item from a list by value?","remove()","delete()","erase()","clearone()"],
+["Which keyword imports a module?","import","include","using","require"],
+["Which keyword handles an exception?","except","catch","error","handle"],
+["Which built-in function finds the largest value?","max()","highest()","large()","top()"]
+]
+
+}
+
+};
+
+// ===================================
+// COURSE AND TOPIC SELECTION
+// ===================================
+
+function loadTopics(){
+
+ const course=document.getElementById("course").value;
+ const topic=document.getElementById("topic");
+
+ topic.innerHTML='<option value="">-- Select Topic --</option>';
+
+ if(!course)return;
+
+ Object.keys(examDatabase[course]).forEach(name=>{
+  const option=document.createElement("option");
+  option.value=name;
+  option.textContent=name;
+  topic.appendChild(option);
+ });
+
+}
+
+// ===================================
+// EXAMINATION VARIABLES
+// ===================================
+
+let currentQuestions=[];
+let answers={};
+let timeLeft=1200;
+let timerInterval=null;
+let currentCourse="";
+let currentTopic="";
+
+// ===================================
+// START EXAMINATION
+// ===================================
+
+function startExam(){
+
+ const name=document.getElementById("studentName").value.trim();
+ const course=document.getElementById("course").value;
+ const topic=document.getElementById("topic").value;
+
+ if(!name){
+  alert("Please enter your name.");
+  return;
+ }
+
+ if(!course||!topic){
+  alert("Please select a course and topic.");
+  return;
+ }
+
+ currentCourse=course;
+ currentTopic=topic;
+
+ currentQuestions=examDatabase[course][topic];
+ answers={};
+
+ document.getElementById("examHeading").textContent=
+ course.toUpperCase()+" - "+topic;
+
+ document.getElementById("candidate").textContent=
+ "Candidate: "+name;
+
+ document.getElementById("setup").classList.add("hidden");
+ document.getElementById("resultSection").classList.add("hidden");
+ document.getElementById("examSection").classList.remove("hidden");
+
+ displayQuestions();
+ startTimer();
+
+ window.scrollTo(0,0);
+
+}
+
+// ===================================
+// DISPLAY QUESTIONS
+// ===================================
+
+function displayQuestions(){
+
+ const container=document.getElementById("questionContainer");
+ container.innerHTML="";
+
+ currentQuestions.forEach((question,index)=>{
+
+  const div=document.createElement("div");
+  div.className="question";
+
+  const heading=document.createElement("h3");
+  heading.textContent=(index+1)+". "+question[0];
+  div.appendChild(heading);
+
+  const options=question.slice(1);
+  const shuffled=[...options].sort(()=>Math.random()-0.5);
+
+  shuffled.forEach(option=>{
+
+   const label=document.createElement("label");
+   label.className="option";
+
+   const radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="question"+index;
+   radio.value=option;
+   radio.addEventListener("change",()=>{
+    answers[index]=option;
+    updateProgress();
+   });
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(option));
+
+   div.appendChild(label);
+
+  });
+
+  container.appendChild(div);
+
+ });
+
+ updateProgress();
+
+}
+
+function updateProgress(){
+
+ const answered=Object.keys(answers).length;
+
+ document.getElementById("progress").textContent=
+ "Questions answered: "+answered+" / "+currentQuestions.length;
+
+}
+
+// ===================================
+// EXAMINATION TIMER
+// ===================================
+
+function startTimer(){
+
+ clearInterval(timerInterval);
+
+ timeLeft=1200;
+
+ updateTimer();
+
+ timerInterval=setInterval(()=>{
+
+  timeLeft--;
+  updateTimer();
+
+  if(timeLeft<=0){
+   clearInterval(timerInterval);
+   finishExam(true);
+  }
+
+ },1000);
+
+}
+
+function updateTimer(){
+
+ const minutes=Math.floor(timeLeft/60);
+ const seconds=timeLeft%60;
+
+ document.getElementById("timer").textContent=
+ String(minutes).padStart(2,"0")+":"+
+ String(seconds).padStart(2,"0");
+
+}
+
+// ===================================
+// SUBMIT AND MARK EXAM
+// ===================================
+
+document.getElementById("examForm").addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ if(!confirm("Are you sure you want to submit your examination?"))return;
+
+ finishExam(false);
+
+});
+
+function finishExam(timeExpired){
+
+ clearInterval(timerInterval);
+
+ let score=0;
+
+ currentQuestions.forEach((question,index)=>{
+
+  if(answers[index]===question[1]){
+   score+=10;
+  }
+
+ });
+
+ const percentage=score;
+ const correct=score/10;
+ const incorrect=10-correct;
+
+ const passed=percentage>=50;
+
+ document.getElementById("examSection").classList.add("hidden");
+ document.getElementById("resultSection").classList.remove("hidden");
+
+ document.getElementById("resultName").textContent=
+ "Student: "+document.getElementById("studentName").value;
+
+ document.getElementById("resultCourse").textContent=
+ "Course: "+currentCourse.toUpperCase();
+
+ document.getElementById("resultTopic").textContent=
+ "Topic: "+currentTopic;
+
+ document.getElementById("resultScore").textContent=
+ "Score: "+score+" / 100";
+
+ document.getElementById("resultPercentage").textContent=
+ "Percentage: "+percentage+"%";
+
+ const status=document.getElementById("resultStatus");
+
+ status.textContent=
+ "Correct: "+correct+" | Incorrect or unanswered: "+incorrect+
+ " | Result: "+(passed?"PASS":"FAIL")+
+ (timeExpired?" | Time expired":"");
+
+ status.className=passed?"correct":"wrong";
+
+ // Answer review
+
+ const review=document.getElementById("answerReview");
+ review.innerHTML="";
+
+ currentQuestions.forEach((question,index)=>{
+
+  const div=document.createElement("div");
+  div.className="question";
+
+  const heading=document.createElement("h3");
+  heading.textContent=(index+1)+". "+question[0];
+
+  const userAnswer=document.createElement("p");
+  userAnswer.textContent=
+  "Your answer: "+(answers[index]||"Not answered");
+
+  const correctAnswer=document.createElement("p");
+  correctAnswer.textContent="Correct answer: "+question[1];
+  correctAnswer.className="correct";
+
+  div.appendChild(heading);
+  div.appendChild(userAnswer);
+  div.appendChild(correctAnswer);
+
+  review.appendChild(div);
+
+ });
+
+ window.scrollTo(0,0);
+
+}
+
+// ===================================
+// RETRY AND NEW EXAM
+// ===================================
+
+function retryExam(){
+
+ startExam();
+
+}
+
+function newExam(){
+
+ clearInterval(timerInterval);
+
+ document.getElementById("resultSection").classList.add("hidden");
+ document.getElementById("setup").classList.remove("hidden");
+
+ document.getElementById("course").value="";
+ document.getElementById("topic").innerHTML=
+ '<option value="">-- Select Topic --</option>';
+
+ window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>

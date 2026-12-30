@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA | Complete Python Course</title>
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#071426;color:#eaf0fa;font-family:Arial,sans-serif;line-height:1.75}
+header{background:#102744;padding:28px 7%;border-bottom:2px solid #d6ad48}
+header h1{color:#e8bd57;margin:0}
+header p{color:#c7d3e4}
+nav{padding:14px 7%;background:#0c1e35;display:flex;gap:18px;flex-wrap:wrap}
+a{color:#e8bd57;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1050px;margin:auto;padding:25px}
+section{background:#10233d;border:1px solid #29415e;border-radius:12px;padding:22px;margin:20px 0}
+h2,h3{color:#e8bd57}
+pre{background:#050d19;color:#bce4c8;padding:16px;border-radius:8px;overflow-x:auto;border-left:3px solid #d6ad48}
+code{color:#aee3bd}
+button{background:#d6ad48;color:#071426;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+input[type=radio]{margin-right:8px}
+.question{padding:14px 0;border-bottom:1px solid #29415e}
+footer{text-align:center;padding:25px;color:#9eacc0}
+</style>
+</head>
+<body>
+<header>
+<h1>JAICHA WEB — PYTHON</h1>
+<p>Complete Python Programming Course | Beginner to Advanced</p>
+</header>
+<nav>
+<a href="../dashboard.html">Student Dashboard</a>
+<a href="../../index.html">Home</a>
+<a href="html.html">HTML</a>
+<a href="css.html">CSS</a>
+<a href="javascript.html">JavaScript</a>
+<a href="termux.html">Termux</a>
+</nav>
+<div class="container">
+
+<section>
+<h2>Course Introduction</h2>
+<p>Python is a high-level, general-purpose programming language. It is used in web development, automation, data analysis, artificial intelligence, scientific computing and many other fields.</p>
+<p><b>Course objectives:</b></p>
+<ul>
+<li>Understand programming fundamentals.</li>
+<li>Write and run Python programs.</li>
+<li>Use variables, data types, operators and conditions.</li>
+<li>Work with loops, functions and data structures.</li>
+<li>Understand files, errors, modules and object-oriented programming.</li>
+<li>Build practical Python projects.</li>
+</ul>
+</section>
+
+<section id="ch1"><h2>Chapter 1: Introduction to Programming</h2>
+<p>Programming is the process of writing instructions that tell a computer what to do. A program is a set of instructions written in a programming language.</p>
+<h3>Important terms</h3>
+<ul><li><b>Source code:</b> Instructions written by a programmer.</li><li><b>Interpreter:</b> Software that executes Python code.</li><li><b>Syntax:</b> Rules governing how code is written.</li><li><b>Bug:</b> An error in a program.</li><li><b>Debugging:</b> Finding and correcting errors.</li></ul>
+<h3>Your first program</h3>
+<pre>print("Hello, World!")</pre>
+<p><code>print()</code> displays information on the screen. Text is placed inside quotation marks.</p>
+</section>
+
+<section id="ch2"><h2>Chapter 2: Installing and Running Python</h2>
+<p>Python can be installed on Windows, Linux and macOS. On Kali Linux, Python 3 is commonly available.</p>
+<p>Check the installed version in a terminal:</p>
+<pre>python3 --version</pre>
+<p>Start the interactive Python interpreter:</p>
+<pre>python3</pre>
+<p>Run a Python file:</p>
+<pre>python3 main.py</pre>
+<p>Create a file named <code>main.py</code>, write Python code inside it, save it and run it using the command above.</p>
+</section>
+
+<section id="ch3"><h2>Chapter 3: Python Syntax and Indentation</h2>
+<p>Python syntax describes the rules for writing valid Python programs. Python uses indentation to define code blocks.</p>
+<pre>if 10 > 5:
+    print("Ten is greater")
+    print("This is inside the if block")
+
+print("This is outside the block")</pre>
+<p>Use consistent indentation, commonly four spaces. Incorrect indentation can cause an <code>IndentationError</code>.</p>
+</section>
+
+<section id="ch4"><h2>Chapter 4: Comments</h2>
+<p>Comments explain code to human readers. Python ignores comments during normal execution.</p>
+<pre># This is a single-line comment
+
+print("Welcome to Python")</pre>
+<p>Comments can explain the purpose of a complicated instruction or remind developers why a decision was made.</p>
+</section>
+
+<section id="ch5"><h2>Chapter 5: Variables</h2>
+<p>A variable is a named reference used to store a value.</p>
+<pre>student_name = "Amina"
+age = 18
+course = "Python"
+
+print(student_name)
+print(age)
+print(course)</pre>
+<p>Variable names should be meaningful. They cannot start with a number and should not contain spaces.</p>
+<p>Python is case-sensitive: <code>age</code> and <code>Age</code> are different names.</p>
+</section>
+
+<section id="ch6"><h2>Chapter 6: Data Types</h2>
+<p>A data type describes the kind of value being used.</p>
+<pre>name = "JAICHA"       # str
+age = 20              # int
+height = 1.75         # float
+is_student = True     # bool</pre>
+<p>Common types:</p>
+<ul><li><code>str</code> — text</li><li><code>int</code> — whole numbers</li><li><code>float</code> — decimal numbers</li><li><code>bool</code> — True or False</li></ul>
+<p>Check a value's type:</p>
+<pre>print(type(age))
+print(type(name))</pre>
+</section>
+
+<section id="ch7"><h2>Chapter 7: Type Conversion</h2>
+<p>Type conversion changes a value from one data type to another.</p>
+<pre>number_text = "25"
+number = int(number_text)
+
+decimal = float("4.5")
+text = str(100)
+
+print(number + 5)
+print(decimal)
+print(text)</pre>
+<p>Useful conversion functions include <code>int()</code>, <code>float()</code>, <code>str()</code> and <code>bool()</code>.</p>
+</section>
+
+<section id="ch8"><h2>Chapter 8: Input and Output</h2>
+<p><code>input()</code> receives information from the user. It returns text, so convert it when a number is needed.</p>
+<pre>name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+
+print("Welcome", name)
+print("Next year you will be", age + 1)</pre>
+<p>Output can also be formatted using f-strings:</p>
+<pre>name = "Amina"
+score = 85
+print(f"{name} scored {score} marks.")</pre>
+</section>
+
+<section id="ch9"><h2>Chapter 9: Operators</h2>
+<p>Operators perform operations on values and variables.</p>
+<h3>Arithmetic operators</h3>
+<pre>a = 10
+b = 3
+
+print(a + b)   # Addition
+print(a - b)   # Subtraction
+print(a * b)   # Multiplication
+print(a / b)   # Division
+print(a // b)  # Floor division
+print(a % b)   # Remainder
+print(a ** b)  # Power</pre>
+<h3>Comparison and logical operators</h3>
+<pre>print(10 > 5)
+print(10 == 10)
+print(10 != 5)
+
+print(True and False)
+print(True or False)
+print(not True)</pre>
+</section>
+
+<section id="ch10"><h2>Chapter 10: Conditional Statements</h2>
+<p>Conditions allow a program to make decisions.</p>
+<pre>marks = int(input("Enter marks: "))
+
+if marks >= 80:
+    print("Excellent")
+elif marks >= 50:
+    print("Pass")
+else:
+    print("Needs improvement")</pre>
+<p><code>if</code> checks the first condition, <code>elif</code> checks another condition, and <code>else</code> handles the remaining cases.</p>
+</section>
+
+<section id="ch11"><h2>Chapter 11: For Loops</h2>
+<p>A loop repeats instructions. A <code>for</code> loop is useful when working through a sequence or a known range.</p>
+<pre>for number in range(1, 6):
+    print(number)</pre>
+<p><code>range(1, 6)</code> produces numbers from 1 up to, but not including, 6.</p>
+<pre>names = ["Amina", "Juma", "Neema"]
+
+for name in names:
+    print(name)</pre>
+</section>
+
+<section id="ch12"><h2>Chapter 12: While Loops</h2>
+<p>A <code>while</code> loop repeats while its condition remains true.</p>
+<pre>count = 1
+
+while count <= 5:
+    print(count)
+    count += 1</pre>
+<p>Always ensure that a loop can eventually stop. Otherwise, it may become an infinite loop.</p>
+</section>
+
+<section id="ch13"><h2>Chapter 13: Break, Continue and Pass</h2>
+<pre>for number in range(1, 10):
+    if number == 5:
+        break
+    print(number)</pre>
+<p><code>break</code> exits a loop.</p>
+<pre>for number in range(1, 6):
+    if number == 3:
+        continue
+    print(number)</pre>
+<p><code>continue</code> skips the current iteration.</p>
+<pre>for number in range(3):
+    pass</pre>
+<p><code>pass</code> is a placeholder that performs no action.</p>
+</section>
+
+<section id="ch14"><h2>Chapter 14: Strings</h2>
+<p>A string is a sequence of characters.</p>
+<pre>message = "Learn Python"
+
+print(message.upper())
+print(message.lower())
+print(message.title())
+print(len(message))
+print(message[0])
+print(message[0:5])</pre>
+<p>String indexing starts at zero. Strings are immutable, meaning their individual characters cannot be changed directly.</p>
+</section>
+
+<section id="ch15"><h2>Chapter 15: Lists</h2>
+<p>A list stores multiple items in an ordered, changeable collection.</p>
+<pre>students = ["Amina", "Juma", "Neema"]
+
+print(students[0])
+
+students.append("Peter")
+students.remove("Juma")
+students.sort()
+
+print(students)
+print(len(students))</pre>
+<p>Lists can contain different data types, although keeping similar items together is often easier to manage.</p>
+</section>
+
+<section id="ch16"><h2>Chapter 16: Tuples and Sets</h2>
+<h3>Tuples</h3>
+<p>A tuple is an ordered collection that cannot be changed after creation.</p>
+<pre>coordinates = (10, 20)
+print(coordinates[0])</pre>
+<h3>Sets</h3>
+<p>A set stores unique values and does not guarantee a fixed display order.</p>
+<pre>numbers = {1, 2, 2, 3, 4}
+numbers.add(5)
+print(numbers)</pre>
+</section>
+
+<section id="ch17"><h2>Chapter 17: Dictionaries</h2>
+<p>A dictionary stores information as key-value pairs.</p>
+<pre>student = {
+    "name": "Amina",
+    "age": 18,
+    "course": "Python"
+}
+
+print(student["name"])
+
+student["age"] = 19
+student["grade"] = "A"
+
+print(student)</pre>
+<p>Access values using their keys. Use <code>get()</code> when you want a safer lookup for a key that might not exist.</p>
+<pre>print(student.get("school", "Not provided"))</pre>
+</section>
+
+<section id="ch18"><h2>Chapter 18: Functions</h2>
+<p>A function is a reusable block of code designed to perform a task.</p>
+<pre>def greet():
+    print("Welcome to JAICHA")
+
+greet()</pre>
+<h3>Parameters and return values</h3>
+<pre>def add(a, b):
+    return a + b
+
+answer = add(10, 5)
+print(answer)</pre>
+<p>Parameters receive values. <code>return</code> sends a result back to the code that called the function.</p>
+</section>
+
+<section id="ch19"><h2>Chapter 19: Scope and Lambda Functions</h2>
+<p>A variable's scope determines where it can be accessed.</p>
+<pre>school = "JAICHA"
+
+def show_school():
+    print(school)
+
+show_school()</pre>
+<p>A lambda is a small anonymous function.</p>
+<pre>square = lambda x: x * x
+print(square(5))</pre>
+<p>Use ordinary named functions for complex operations because they are easier to read and maintain.</p>
+</section>
+
+<section id="ch20"><h2>Chapter 20: Modules and Packages</h2>
+<p>A module is a Python file containing reusable code. Python also provides built-in modules.</p>
+<pre>import math
+
+print(math.sqrt(25))
+print(math.pi)</pre>
+<p>Import a specific function:</p>
+<pre>from random import randint
+
+print(randint(1, 10))</pre>
+<p>A package groups related modules. You can install many third-party packages using <code>pip</code>.</p>
+<pre>python3 -m pip install package_name</pre>
+</section>
+
+<section id="ch21"><h2>Chapter 21: Exception Handling</h2>
+<p>Exceptions are errors that occur while a program is running. Use <code>try</code> and <code>except</code> to handle expected problems.</p>
+<pre>try:
+    number = int(input("Enter a number: "))
+    print(100 / number)
+except ValueError:
+    print("Please enter a valid whole number.")
+except ZeroDivisionError:
+    print("Division by zero is not allowed.")
+finally:
+    print("Program finished.")</pre>
+<p><code>finally</code> runs whether an exception occurred or not.</p>
+</section>
+
+<section id="ch22"><h2>Chapter 22: File Handling</h2>
+<p>Python can read from and write to files.</p>
+<pre># Write text into a file
+with open("notes.txt", "w") as file:
+    file.write("Learning Python")
+
+# Read the file
+with open("notes.txt", "r") as file:
+    content = file.read()
+
+print(content)</pre>
+<p>Common file modes include <code>r</code> (read), <code>w</code> (write and replace), <code>a</code> (append) and <code>x</code> (create a new file).</p>
+<p>The <code>with</code> statement helps close the file automatically.</p>
+</section>
+
+<section id="ch23"><h2>Chapter 23: Object-Oriented Programming</h2>
+<p>Object-oriented programming (OOP) organizes code around classes and objects.</p>
+<ul><li><b>Class:</b> A blueprint for creating objects.</li><li><b>Object:</b> An instance of a class.</li><li><b>Attribute:</b> Data associated with an object.</li><li><b>Method:</b> A function defined inside a class.</li></ul>
+<pre>class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def introduce(self):
+        print(f"My name is {self.name}")
+
+student1 = Student("Amina", 18)
+student1.introduce()</pre>
+</section>
+
+<section id="ch24"><h2>Chapter 24: Inheritance and Encapsulation</h2>
+<p>Inheritance allows one class to reuse and extend another class.</p>
+<pre>class Animal:
+    def speak(self):
+        print("Animal makes a sound")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+dog = Dog()
+dog.speak()
+dog.bark()</pre>
+<p>Encapsulation groups data and methods together and controls how internal data is accessed. Python uses naming conventions such as a leading underscore to indicate internal attributes.</p>
+</section>
+
+<section id="ch25"><h2>Chapter 25: Useful Built-in Functions</h2>
+<pre>numbers = [4, 8, 2, 10]
+
+print(len(numbers))
+print(max(numbers))
+print(min(numbers))
+print(sum(numbers))
+print(sorted(numbers))
+
+for index, value in enumerate(numbers):
+    print(index, value)</pre>
+<p>Other useful functions include <code>abs()</code>, <code>round()</code>, <code>type()</code>, <code>isinstance()</code> and <code>zip()</code>.</p>
+</section>
+
+<section id="ch26"><h2>Chapter 26: Working with JSON</h2>
+<p>JSON is a common data format used to exchange information between applications.</p>
+<pre>import json
+
+student = {
+    "name": "Amina",
+    "score": 90
+}
+
+json_text = json.dumps(student)
+print(json_text)
+
+restored = json.loads(json_text)
+print(restored["name"])</pre>
+<p><code>dumps()</code> converts Python data to JSON text, while <code>loads()</code> converts JSON text back to Python data.</p>
+</section>
+
+<section id="ch27"><h2>Chapter 27: Debugging and Testing</h2>
+<p>Debugging is the process of locating and fixing problems in a program.</p>
+<p>Useful techniques:</p>
+<ul><li>Read the error message carefully.</li><li>Check spelling and indentation.</li><li>Print variable values to understand what is happening.</li><li>Test small sections independently.</li><li>Use assertions to check assumptions.</li></ul>
+<pre>age = 20
+assert age >= 0, "Age cannot be negative"
+
+print("Test passed")</pre>
+</section>
+
+<section id="ch28"><h2>Chapter 28: Practical Project — Calculator</h2>
+<p>This program accepts two numbers and an operation from the user.</p>
+<pre>first = float(input("First number: "))
+operator = input("Choose +, -, * or /: ")
+second = float(input("Second number: "))
+
+if operator == "+":
+    print(first + second)
+elif operator == "-":
+    print(first - second)
+elif operator == "*":
+    print(first * second)
+elif operator == "/":
+    if second != 0:
+        print(first / second)
+    else:
+        print("Cannot divide by zero")
+else:
+    print("Unknown operator")</pre>
+<p><b>Exercise:</b> Add support for exponentiation and floor division.</p>
+</section>
+
+<section id="ch29"><h2>Chapter 29: Practical Project — Student Records</h2>
+<pre>students = []
+
+while True:
+    print("1. Add student")
+    print("2. View students")
+    print("3. Exit")
+
+    choice = input("Choose: ")
+
+    if choice == "1":
+        name = input("Student name: ")
+        students.append(name)
+        print("Student added.")
+
+    elif choice == "2":
+        for number, name in enumerate(students, start=1):
+            print(number, name)
+
+    elif choice == "3":
+        break
+
+    else:
+        print("Invalid choice")</pre>
+<p><b>Extension:</b> Add student marks and save records in a file.</p>
+</section>
+
+<section id="ch30"><h2>Chapter 30: Advanced Python and Next Steps</h2>
+<p>After mastering the fundamentals, continue with these areas:</p>
+<ul>
+<li>Decorators and generators.</li>
+<li>List, dictionary and set comprehensions.</li>
+<li>Regular expressions.</li>
+<li>Working with APIs and HTTP requests.</li>
+<li>Databases and SQL.</li>
+<li>Automated testing.</li>
+<li>Web development using frameworks such as Django or Flask.</li>
+<li>Data analysis and machine learning.</li>
+</ul>
+<h3>Example: List comprehension</h3>
+<pre>squares = [number ** 2 for number in range(1, 6)]
+print(squares)</pre>
+<p>Study each topic through practical exercises and small projects before moving to advanced frameworks.</p>
+</section>
+
+<section>
+<h2>Python Practical Exercises</h2>
+<ol>
+<li>Write a program that displays your name and school.</li>
+<li>Ask the user for two numbers and display their sum.</li>
+<li>Write a program that checks whether a number is even or odd.</li>
+<li>Display numbers from 1 to 100 using a loop.</li>
+<li>Create a list of five student names.</li>
+<li>Write a function that calculates the area of a rectangle.</li>
+<li>Create a dictionary containing a student's details.</li>
+<li>Write a program that saves a message to a text file.</li>
+<li>Create a class called Teacher with a name attribute.</li>
+<li>Build a menu-driven calculator.</li>
+</ol>
+</section>
+
+<section>
+<h2>Final Python Examination</h2>
+<p>Answer all 20 questions. Each question carries one mark.</p>
+<form id="exam">
+<div id="questions"></div>
+<button type="submit">Submit Examination</button>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Course Completion</h2>
+<p>Congratulations on reaching the end of the Python course. Practise the exercises, complete the projects and review any chapter you find difficult.</p>
+<a href="../dashboard.html">← Return to Student Dashboard</a>
+</section>
+
+</div>
+<footer>© JAICHA WEB | Python Programming Course</footer>
+
+<script>
+const questions = [
+["Which function displays output?",["input()","print()","type()","range()"],1],
+["Which file extension is used for Python files?",[".html",".css",".py",".js"],2],
+["Which data type stores whole numbers?",["str","int","float","bool"],1],
+["Which symbol begins a single-line comment?",["//","#","<!--","**"],1],
+["Which function receives user input?",["print()","input()","len()","open()"],1],
+["What is the result of 10 % 3?",["0","1","3","10"],1],
+["Which keyword starts a condition?",["for","def","if","class"],2],
+["Which loop repeats while a condition is true?",["if","while","class","import"],1],
+["Which collection is changeable?",["tuple","list","string","integer"],1],
+["Which collection stores key-value pairs?",["list","set","dictionary","tuple"],2],
+["Which keyword defines a function?",["func","function","def","make"],2],
+["What does return do?",["Stops computer","Sends a result back","Deletes a variable","Prints a file"],1],
+["Which statement handles exceptions?",["try","repeat","switch","display"],0],
+["Which mode opens a file for reading?",["w","a","r","x"],2],
+["Which keyword creates a class?",["object","class","new","define"],1],
+["What is an object?",["An instance of a class","A comment","An operator","A loop"],0],
+["Which module provides mathematical functions?",["json","math","random","time"],1],
+["What does len() return?",["Largest value","Length or number of items","A data type","A random number"],1],
+["Which operator means equality comparison?",["=","==","!=","<="],1],
+["What does break do in a loop?",["Skips one iteration","Ends the loop","Starts a function","Repeats forever"],1]
+];
+
+const container = document.getElementById("questions");
+
+questions.forEach((q,i)=>{
+ const div=document.createElement("div");
+ div.className="question";
+ const title=document.createElement("p");
+ title.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";
+ div.appendChild(title);
+ q[1].forEach((option,j)=>{
+  const label=document.createElement("label");
+  label.style.display="block";
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="q"+i;
+  radio.value=j;
+  radio.required=true;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(option));
+  div.appendChild(label);
+ });
+ container.appendChild(div);
+});
+
+document.getElementById("exam").addEventListener("submit",function(e){
+ e.preventDefault();
+ let score=0;
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(selected && Number(selected.value)===q[2]) score++;
+ });
+ const percentage=score/questions.length*100;
+ document.getElementById("result").innerHTML=
+  "<h3>Examination Result</h3><p>Your score: <b>"+score+" / "+questions.length+
+  "</b></p><p>Percentage: "+percentage+"%</p><h3>"+
+  (percentage>=50?"Congratulations! You passed.":"Keep studying and try again.")+
+  "</h3><p>Note: This result is displayed in this browser only. It is not yet saved to a student account.</p>";
+});
+</script>
+</body>
+</html>

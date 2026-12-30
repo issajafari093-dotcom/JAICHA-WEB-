@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAICHA WEB | Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #08111f;
+            color: #f5f5f5;
+        }
+
+        header {
+            background: #101d30;
+            padding: 22px;
+            border-bottom: 2px solid #d4af37;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            color: #d4af37;
+            font-size: 23px;
+        }
+
+        header p {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .logout {
+            background: #d4af37;
+            color: #08111f;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #d4af37;
+            margin-bottom: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #13243a;
+            padding: 22px;
+            border: 1px solid #263b55;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            color: #d4af37;
+            margin: 30px 0 15px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .menu a {
+            display: block;
+            background: #13243a;
+            border: 1px solid #263b55;
+            padding: 22px;
+            border-radius: 9px;
+            color: white;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .menu h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .menu p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            margin-top: 40px;
+            border-top: 1px solid #263b55;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>JAICHA WEB</h1>
+        <p>ADMINISTRATION CONTROL PANEL</p>
+    </div>
+
+    <a class="logout" href="/admin/logout">LOGOUT</a>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Welcome, Administrator!</h2>
+        <p>Manage your learning platform from one place.</p>
+    </section>
+
+    <section class="stats">
+        <div class="card">
+            <h3>Platform</h3>
+            <p>ACTIVE</p>
+        </div>
+
+        <div class="card">
+            <h3>Courses</h3>
+            <p>05</p>
+        </div>
+
+        <div class="card">
+            <h3>Exam Chapters</h3>
+            <p>25</p>
+        </div>
+
+        <div class="card">
+            <h3>Question Bank</h3>
+            <p>250</p>
+        </div>
+    </section>
+
+    <h2 class="section-title">STUDENT MANAGEMENT</h2>
+
+    <section class="menu">
+        <a href="/admin/students">
+            <h3>Registered Students</h3>
+            <p>View all registered students, usernames, emails and registration dates.</p>
+        </a>
+
+        <a href="/student/register">
+            <h3>Student Registration</h3>
+            <p>Open the student registration page.</p>
+        </a>
+
+        <a href="/student/login">
+            <h3>Student Login</h3>
+            <p>Open the student login page.</p>
+        </a>
+    </section>
+
+    <h2 class="section-title">ACADEMIC MANAGEMENT</h2>
+
+    <section class="menu">
+        <a href="/courses.html">
+            <h3>Courses</h3>
+            <p>View the available programming courses.</p>
+        </a>
+
+        <a href="/exams.html">
+            <h3>Examination System</h3>
+            <p>Access the examination platform.</p>
+        </a>
+
+        <a href="/student/dashboard.html">
+            <h3>Student Learning Portal</h3>
+            <p>View the student learning dashboard.</p>
+        </a>
+
+        <a href="/">
+            <h3>Visit Website</h3>
+            <p>Return to the JAICHA WEB homepage.</p>
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    JAICHA WEB © 2026 | Administration Panel
+</footer>
+
+</body>
+</html>

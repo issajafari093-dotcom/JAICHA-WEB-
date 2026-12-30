@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAICHA | Complete CSS Course</title>
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#071426;color:#eaf0fa;font-family:Arial,sans-serif;line-height:1.75}
+header{background:#102744;padding:28px 7%;border-bottom:2px solid #d6ad48}
+header h1{color:#e8bd57;margin:0}
+nav{padding:14px 7%;background:#0c1e35;display:flex;gap:18px;flex-wrap:wrap}
+a{color:#e8bd57;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1050px;margin:auto;padding:25px}
+section{background:#10233d;border:1px solid #29415e;border-radius:12px;padding:22px;margin:20px 0}
+h2,h3{color:#e8bd57}
+pre{background:#050d19;color:#bce4c8;padding:16px;border-radius:8px;overflow-x:auto;border-left:3px solid #d6ad48}
+button{background:#d6ad48;color:#071426;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.question{padding:14px 0;border-bottom:1px solid #29415e}
+footer{text-align:center;padding:25px;color:#9eacc0}
+</style>
+</head>
+<body>
+<header>
+<h1>JAICHA WEB — CSS</h1>
+<p>Complete Cascading Style Sheets Course | Beginner to Advanced</p>
+</header>
+<nav>
+<a href="../dashboard.html">Student Dashboard</a>
+<a href="../../index.html">Home</a>
+<a href="html.html">HTML</a>
+<a href="python.html">Python</a>
+<a href="javascript.html">JavaScript</a>
+<a href="termux.html">Termux</a>
+</nav>
+<div class="container">
+
+<section>
+<h2>Course Introduction</h2>
+<p>CSS stands for Cascading Style Sheets. It is used to control the appearance and layout of HTML documents.</p>
+<p>CSS can change colours, fonts, spacing, borders, backgrounds, animations and responsive layouts.</p>
+<h3>Learning objectives</h3>
+<ul>
+<li>Understand CSS syntax and selectors.</li>
+<li>Apply colours, backgrounds and typography.</li>
+<li>Understand the box model.</li>
+<li>Build layouts using Flexbox and Grid.</li>
+<li>Create responsive websites.</li>
+<li>Use transitions, animations and advanced CSS features.</li>
+</ul>
+</section>
+
+<section id="ch1"><h2>Chapter 1: Introduction to CSS</h2>
+<p>HTML defines the structure of a page, while CSS controls its visual presentation.</p>
+<p>A CSS rule contains a selector and a declaration block.</p>
+<pre>h1 {
+    color: gold;
+    font-size: 32px;
+}</pre>
+<p><code>h1</code> is the selector. <code>color</code> and <code>font-size</code> are properties. Their assigned values are gold and 32px.</p>
+</section>
+
+<section id="ch2"><h2>Chapter 2: Adding CSS to HTML</h2>
+<h3>Inline CSS</h3>
+<pre>&lt;p style="color: blue;"&gt;Hello World&lt;/p&gt;</pre>
+<h3>Internal CSS</h3>
+<pre>&lt;head&gt;
+&lt;style&gt;
+p {
+    color: blue;
+}
+&lt;/style&gt;
+&lt;/head&gt;</pre>
+<h3>External CSS</h3>
+<pre>&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+<p>External CSS is usually preferred for larger websites because one stylesheet can control multiple pages.</p>
+</section>
+
+<section id="ch3"><h2>Chapter 3: CSS Selectors</h2>
+<pre>/* Element selector */
+p {
+    color: white;
+}
+
+/* Class selector */
+.card {
+    background: navy;
+}
+
+/* ID selector */
+#header {
+    padding: 20px;
+}
+
+/* Universal selector */
+* {
+    box-sizing: border-box;
+}
+
+/* Group selector */
+h1, h2, p {
+    font-family: Arial;
+}</pre>
+<p>Classes can be reused on many elements. An ID should identify a unique element within a page.</p>
+</section>
+
+<section id="ch4"><h2>Chapter 4: Colours in CSS</h2>
+<p>CSS supports named colours, hexadecimal values, RGB and HSL colour formats.</p>
+<pre>h1 {
+    color: gold;
+}
+
+p {
+    color: #ffffff;
+}
+
+body {
+    background-color: rgb(7, 20, 38);
+}
+
+.card {
+    background-color: hsl(210, 50%, 20%);
+}</pre>
+<p>Use colours with sufficient contrast so text remains readable.</p>
+</section>
+
+<section id="ch5"><h2>Chapter 5: Backgrounds</h2>
+<pre>body {
+    background-color: navy;
+}
+
+.hero {
+    background-image: url("images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.card {
+    background: linear-gradient(to right, navy, black);
+}</pre>
+<p>Background images should not make important text difficult to read.</p>
+</section>
+
+<section id="ch6"><h2>Chapter 6: Typography and Fonts</h2>
+<pre>body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+}
+
+p {
+    font-style: italic;
+    letter-spacing: 1px;
+}</pre>
+<p>Important properties include <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>line-height</code> and <code>text-align</code>.</p>
+</section>
+
+<section id="ch7"><h2>Chapter 7: The CSS Box Model</h2>
+<p>Every element is represented by a rectangular box. The box model consists of content, padding, border and margin.</p>
+<pre>.card {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid gold;
+    margin: 15px;
+    box-sizing: border-box;
+}</pre>
+<ul>
+<li><b>Content:</b> The actual text or image.</li>
+<li><b>Padding:</b> Space inside the border.</li>
+<li><b>Border:</b> The edge around the element.</li>
+<li><b>Margin:</b> Space outside the border.</li>
+</ul>
+</section>
+
+<section id="ch8"><h2>Chapter 8: Width, Height and Units</h2>
+<pre>.container {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 300px;
+}
+
+.title {
+    font-size: 2rem;
+    padding: 1em;
+}
+
+.panel {
+    width: 50vw;
+    height: 40vh;
+}</pre>
+<p>Common units:</p>
+<ul><li><code>px</code> — pixels.</li><li><code>%</code> — percentage of a reference dimension.</li><li><code>em</code> — relative to the relevant font size.</li><li><code>rem</code> — relative to the root font size.</li><li><code>vw</code> — viewport width.</li><li><code>vh</code> — viewport height.</li></ul>
+</section>
+
+<section id="ch9"><h2>Chapter 9: Borders, Shadows and Outlines</h2>
+<pre>.card {
+    border: 2px solid gold;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+}
+
+input:focus {
+    outline: 2px solid orange;
+}</pre>
+<p>Rounded corners use <code>border-radius</code>. Shadows create depth. Outlines can help users identify the focused element.</p>
+</section>
+
+<section id="ch10"><h2>Chapter 10: Display and Visibility</h2>
+<pre>.block {
+    display: block;
+}
+
+.inline {
+    display: inline;
+}
+
+.inline-block {
+    display: inline-block;
+}
+
+.hidden {
+    display: none;
+}
+
+.invisible {
+    visibility: hidden;
+}</pre>
+<p><code>display:none</code> removes an element from the layout. <code>visibility:hidden</code> hides it while preserving its layout space.</p>
+</section>
+
+<section id="ch11"><h2>Chapter 11: Positioning</h2>
+<pre>.normal {
+    position: static;
+}
+
+.relative {
+    position: relative;
+    top: 10px;
+    left: 10px;
+}
+
+.absolute {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.fixed {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
+}</pre>
+<p>Positioning controls how elements are placed relative to their normal position or containing blocks.</p>
+</section>
+
+<section id="ch12"><h2>Chapter 12: Flexbox</h2>
+<p>Flexbox is a one-dimensional layout system for arranging items in a row or column.</p>
+<pre>.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.item {
+    flex: 1 1 200px;
+}</pre>
+<p><code>justify-content</code> controls alignment along the main axis. <code>align-items</code> controls alignment along the cross axis.</p>
+</section>
+
+<section id="ch13"><h2>Chapter 13: CSS Grid</h2>
+<p>Grid is a two-dimensional layout system that handles rows and columns.</p>
+<pre>.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.grid-item {
+    background: #183957;
+    padding: 20px;
+}</pre>
+<p>For smaller screens, you can use:</p>
+<pre>@media (max-width: 700px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+}</pre>
+</section>
+
+<section id="ch14"><h2>Chapter 14: Pseudo-Classes</h2>
+<p>Pseudo-classes style elements according to their state or position.</p>
+<pre>a:hover {
+    color: orange;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+input:focus {
+    border-color: gold;
+}
+
+li:first-child {
+    font-weight: bold;
+}
+
+li:nth-child(even) {
+    background: #183957;
+}</pre>
+<p>Other useful pseudo-classes include <code>:checked</code>, <code>:disabled</code>, <code>:not()</code> and <code>:last-child</code>.</p>
+</section>
+
+<section id="ch15"><h2>Chapter 15: Pseudo-Elements</h2>
+<p>Pseudo-elements style a specific part of an element or create decorative content.</p>
+<pre>p::first-letter {
+    font-size: 30px;
+}
+
+p::first-line {
+    font-weight: bold;
+}
+
+.card::before {
+    content: "★ ";
+    color: gold;
+}
+
+.card::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: gold;
+}</pre>
+</section>
+
+<section id="ch16"><h2>Chapter 16: Responsive Web Design</h2>
+<p>Responsive design allows a website to adapt to different screen sizes.</p>
+<pre>/* Desktop styles */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}</pre>
+<p>Use flexible widths, responsive images and media queries. Test your website on different screen sizes.</p>
+</section>
+
+<section id="ch17"><h2>Chapter 17: Transitions and Transforms</h2>
+<pre>.button {
+    background: navy;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.button:hover {
+    background: goldenrod;
+    transform: translateY(-3px);
+}
+
+.box {
+    transform: rotate(5deg);
+}</pre>
+<p>Transitions animate changes between property values. Transforms can move, rotate, scale or skew elements.</p>
+</section>
+
+<section id="ch18"><h2>Chapter 18: CSS Animations</h2>
+<pre>@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(100px);
+    }
+}
+
+.box {
+    animation: slide 2s ease-in-out infinite alternate;
+}</pre>
+<p>Animations use keyframes to define intermediate stages. Use motion carefully and respect users who prefer reduced motion.</p>
+<pre>@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}</pre>
+</section>
+
+<section id="ch19"><h2>Chapter 19: CSS Variables and Advanced Selectors</h2>
+<h3>CSS variables</h3>
+<pre>:root {
+    --primary: #071426;
+    --accent: #d6ad48;
+    --text: #ffffff;
+}
+
+body {
+    background: var(--primary);
+    color: var(--text);
+}
+
+button {
+    background: var(--accent);
+}</pre>
+<h3>Advanced selectors</h3>
+<pre>input[type="email"] {
+    border: 1px solid gold;
+}
+
+.card > p {
+    color: white;
+}
+
+h2 + p {
+    margin-top: 0;
+}
+
+nav a:not(.active) {
+    opacity: .8;
+}</pre>
+</section>
+
+<section id="ch20"><h2>Chapter 20: Building a Complete Website Design</h2>
+<p>Example of a complete CSS stylesheet for a simple programming academy website:</p>
+<pre>* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #102744;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    color: gold;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    background: #0c1e35;
+}
+
+nav a {
+    color: gold;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #10233d;
+    border: 1px solid #29415e;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+button {
+    background: gold;
+    color: #071426;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #0c1e35;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+}</pre>
+</section>
+
+<section>
+<h2>Practical CSS Exercises</h2>
+<ol>
+<li>Change a page background colour.</li>
+<li>Style all headings using one font.</li>
+<li>Create a card with padding, margin and border.</li>
+<li>Design a navigation bar using Flexbox.</li>
+<li>Create a three-column layout using Grid.</li>
+<li>Make a page responsive on mobile.</li>
+<li>Add hover effects to buttons and links.</li>
+<li>Create an animated loading indicator.</li>
+<li>Use CSS variables for a colour theme.</li>
+<li>Design a complete student dashboard.</li>
+</ol>
+</section>
+
+<section>
+<h2>Final CSS Examination</h2>
+<p>20 multiple-choice questions. Each question carries one mark.</p>
+<form id="exam">
+<div id="questions"></div>
+<button type="submit">Submit Examination</button>
+</form>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Course Completion</h2>
+<p>You have completed the CSS course. Continue practising by styling your HTML projects.</p>
+<a href="../dashboard.html">← Return to Student Dashboard</a>
+</section>
+</div>
+
+<footer>© JAICHA WEB | CSS Complete Course</footer>
+
+<script>
+const questions=[
+["What does CSS stand for?",["Computer Style System","Cascading Style Sheets","Creative Style Syntax","Colorful Sheet System"],1],
+["Which property changes text colour?",["font-style","background","color","text"],2],
+["Which symbol selects a class?",["#",".","*","@"],1],
+["Which symbol selects an ID?",[".","#","&","$"],1],
+["Which property changes the background colour?",["background-color","font-color","text-color","color-style"],0],
+["Which property controls text size?",["font-size","text-size","size","font-weight"],0],
+["What are the four parts of the box model?",["Content, padding, border, margin","Text, image, link, table","Width, height, colour, font","Header, body, footer, nav"],0],
+["Which property adds space inside an element's border?",["margin","padding","outline","gap"],1],
+["Which property adds space outside an element's border?",["padding","border","margin","width"],2],
+["Which value enables Flexbox?",["display: block","display: grid","display: flex","position: flex"],2],
+["Which property controls Flexbox main-axis alignment?",["justify-content","font-size","border","overflow"],0],
+["Which CSS system handles rows and columns?",["Float","Grid","Inline","Static"],1],
+["Which rule creates responsive breakpoints?",["@font-face","@media","@keyframes","@import"],1],
+["Which pseudo-class handles mouse hover?",[":active",":focus",":hover",":visited"],2],
+["Which pseudo-element inserts content before an element?",["::after","::before",":hover","::first-line"],1],
+["Which property rounds corners?",["border-radius","border-style","corner-size","round"],0],
+["Which property creates a shadow around a box?",["text-align","box-shadow","font-weight","display"],1],
+["Which at-rule defines animation stages?",["@media","@import","@keyframes","@supports"],2],
+["How are CSS variables commonly declared?",["Using --name","Using @name","Using $name","Using ##name"],0],
+["What is the main purpose of responsive design?",["To remove HTML","To adapt layouts to different screens","To create databases","To run Python"],1]
+];
+
+const container=document.getElementById("questions");
+questions.forEach((q,i)=>{
+ const div=document.createElement("div");
+ div.className="question";
+ const title=document.createElement("p");
+ title.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";
+ div.appendChild(title);
+ q[1].forEach((option,j)=>{
+  const label=document.createElement("label");
+  label.style.display="block";
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="q"+i;
+  radio.value=j;
+  radio.required=true;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(option));
+  div.appendChild(label);
+ });
+ container.appendChild(div);
+});
+
+document.getElementById("exam").addEventListener("submit",function(e){
+ e.preventDefault();
+ let score=0;
+ questions.forEach((q,i)=>{
+  const answer=document.querySelector('input[name="q'+i+'"]:checked');
+  if(answer&&Number(answer.value)===q[2])score++;
+ });
+ const percentage=score/questions.length*100;
+ document.getElementById("result").innerHTML=
+ "<h3>Your Result: "+score+" / 20</h3><p>"+percentage+
+ "%</p><h3>"+(percentage>=50?"Congratulations! You passed.":"Keep studying and try again.")+
+ "</h3><p>This result is displayed in this browser only. It is not yet saved to a student account.</p>";
+});
+</script>
+</body>
+</html>

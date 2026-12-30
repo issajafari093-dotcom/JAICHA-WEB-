@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | JAICHA WEB</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#08111f;
+ color:#e8edf5;
+}
+header{
+ background:#101d30;
+ padding:25px 15px;
+ text-align:center;
+ border-bottom:2px solid #d6ad55;
+}
+header h1{color:#e8bd65;margin:5px}
+header p{color:#b8c3d5}
+.container{max-width:1100px;margin:auto;padding:25px}
+h2{color:#e8bd65}
+.welcome{
+ background:#111f33;
+ padding:22px;
+ border-radius:12px;
+ margin-bottom:25px;
+ border:1px solid #293c55;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.course{
+ background:#111f33;
+ padding:22px;
+ border-radius:12px;
+ border:1px solid #293c55;
+ transition:.2s;
+}
+.course:hover{
+ transform:translateY(-4px);
+ border-color:#d6ad55;
+}
+.course h3{color:#e8bd65}
+.course p{color:#b8c3d5;line-height:1.6}
+.course a{
+ display:inline-block;
+ background:#d6ad55;
+ color:#101827;
+ text-decoration:none;
+ padding:10px 16px;
+ border-radius:7px;
+ font-weight:bold;
+}
+.course a:hover{background:#f0cf83}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#9aa9bd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>JAICHA WEB</h1>
+<p>STUDENT LEARNING DASHBOARD</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>Welcome to Your Learning Dashboard</h2>
+<p>
+Choose a course below to access complete learning notes,
+practical examples, exercises and examinations.
+</p>
+</div>
+
+<h2>Available Courses</h2>
+
+<div class="grid">
+
+<div class="course">
+<h3>HTML Complete Course</h3>
+<p>Learn HTML from beginner to advanced, including webpage structure and forms.</p>
+<a href="notes/html.html">Open Course</a>
+</div>
+
+<div class="course">
+<h3>CSS Complete Course</h3>
+<p>Learn styling, colors, layouts, responsive design and animations.</p>
+<a href="notes/css.html">Open Course</a>
+</div>
+
+<div class="course">
+<h3>JavaScript Complete Course</h3>
+<p>Learn programming fundamentals, functions, DOM and interactive websites.</p>
+<a href="notes/javascript.html">Open Course</a>
+</div>
+
+<div class="course">
+<h3>Python Complete Course</h3>
+<p>Learn Python programming, variables, conditions, loops and projects.</p>
+<a href="notes/python.html">Open Course</a>
+</div>
+
+<div class="course">
+<h3>Termux Complete Course</h3>
+<p>Learn Termux, Linux commands, Bash scripting, Python, Git and practical projects.</p>
+<a href="notes/termux.html">Open Course</a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p>JAICHA WEB | Learn. Practice. Build.</p>
+</footer>
+
+</body>
+</html>

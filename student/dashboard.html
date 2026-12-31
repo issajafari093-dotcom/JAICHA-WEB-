@@ -1,177 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAICHA WEB | Student Dashboard</title>
-
+<title>JAICHA WEB - Student Notes</title>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #0b1120;
-    color: #ffffff;
-    min-height: 100vh;
-}
-
-header {
-    background: #111c32;
-    padding: 25px 6%;
-    border-bottom: 2px solid #d6a928;
-}
-
-header h1 {
-    color: #e5bd52;
-    margin-bottom: 8px;
-}
-
-header p {
-    color: #b8c3d6;
-}
-
-.container {
-    width: 90%;
-    max-width: 1150px;
-    margin: 35px auto;
-}
-
-.home {
-    display: inline-block;
-    color: #e5bd52;
-    text-decoration: none;
-    margin-bottom: 25px;
-}
-
-h2 {
-    margin-bottom: 12px;
-    color: #e5bd52;
-}
-
-.intro {
-    color: #b8c3d6;
-    margin-bottom: 30px;
-    line-height: 1.6;
-}
-
-.courses {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
-}
-
-.card {
-    background: #17243b;
-    border: 1px solid #34445f;
-    border-radius: 12px;
-    padding: 25px;
-    transition: 0.2s;
-}
-
-.card:hover {
-    border-color: #e5bd52;
-    transform: translateY(-4px);
-}
-
-.card h3 {
-    color: #e5bd52;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #c1cada;
-    line-height: 1.6;
-    min-height: 65px;
-    margin-bottom: 20px;
-}
-
-.card a {
-    display: inline-block;
-    background: #d6a928;
-    color: #101827;
-    text-decoration: none;
-    padding: 11px 18px;
-    border-radius: 6px;
-    font-weight: bold;
-}
-
-.card a:hover {
-    background: #f0d47d;
-}
-
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: #8f9bb0;
-    margin-top: 50px;
-}
+body{background:#071426;color:white;font-family:Arial;margin:0;padding:25px}
+h1{color:#d4af37;text-align:center}
+.card{background:#14243a;padding:20px;margin:15px 0;border-radius:10px}
+a{color:#d4af37;text-decoration:none;font-size:18px}
 </style>
 </head>
-
 <body>
+<h1>JAICHA WEB</h1>
+<h2>Student Learning Notes</h2>
 
-<header>
-    <h1>JAICHA WEB</h1>
-    <p>Student Learning Dashboard</p>
-</header>
+<div class="card"><a href="notes/html.html">HTML Course</a></div>
+<div class="card"><a href="notes/css.html">CSS Course</a></div>
+<div class="card"><a href="notes/javascript.html">JavaScript Course</a></div>
+<div class="card"><a href="notes/python.html">Python Course</a></div>
+<div class="card"><a href="notes/termux.html">Termux Course</a></div>
 
-<main class="container">
-
-    <a class="home" href="../index.html">
-        ← Back to Home
-    </a>
-
-    <h2>Welcome to Your Learning Centre</h2>
-
-    <p class="intro">
-        Access your programming courses and study materials.
-        Select a course below to open its learning notes.
-    </p>
-
-    <section class="courses">
-
-        <article class="card">
-            <h3>HTML</h3>
-            <p>Learn website structure, elements, forms and semantic HTML.</p>
-            <a href="./notes/html.html">Open Course</a>
-        </article>
-
-        <article class="card">
-            <h3>CSS</h3>
-            <p>Learn styling, layouts, responsive design and animations.</p>
-            <a href="./notes/css.html">Open Course</a>
-        </article>
-
-        <article class="card">
-            <h3>JavaScript</h3>
-            <p>Learn programming logic, functions, DOM and interactivity.</p>
-            <a href="./notes/javascript.html">Open Course</a>
-        </article>
-
-        <article class="card">
-            <h3>Python</h3>
-            <p>Learn Python syntax, variables, functions and projects.</p>
-            <a href="./notes/python.html">Open Course</a>
-        </article>
-
-        <article class="card">
-            <h3>Termux</h3>
-            <p>Learn terminal commands, Linux basics and practical tools.</p>
-            <a href="./notes/termux.html">Open Course</a>
-        </article>
-
-    </section>
-
-</main>
-
-<footer>
-    JAICHA WEB © 2026 | Student Learning Centre
-</footer>
-
+<a href="../index.html">Back to Home</a>
 </body>
 </html>

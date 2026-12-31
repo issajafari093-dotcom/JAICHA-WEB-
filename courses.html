@@ -4,47 +4,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAICHA WEB - Courses</title>
+<title>JAICHA WEB | Courses</title>
+
 <style>
-body {margin:0;background:#101827;color:white;font-family:Arial}
-header,footer {background:#080e19;padding:20px;text-align:center}
-h1,h2 {color:#e5b84b}
-nav a {color:white;margin:10px;text-decoration:none}
-main {padding:30px 15px;text-align:center}
-.grid {display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
-.card {background:#1e293b;padding:25px;border-radius:10px;width:240px}
-a.button {background:#e5b84b;color:#101827;padding:10px 20px;
-text-decoration:none;border-radius:5px;display:inline-block}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071a35;
+ color:white;
+}
+header{
+ background:#102c55;
+ padding:25px;
+ text-align:center;
+ border-bottom:3px solid #e5b629;
+}
+header h1{color:#f5c842}
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:25px;
+}
+h2{color:#f5c842}
+.courses{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.course{
+ background:#123568;
+ padding:25px;
+ border:1px solid #e5b629;
+ border-radius:12px;
+ text-align:center;
+}
+.course h3{color:#f5c842}
+.course a{
+ display:inline-block;
+ background:#f5c842;
+ color:#071a35;
+ padding:12px 20px;
+ border-radius:7px;
+ text-decoration:none;
+ font-weight:bold;
+}
+.back{
+ display:inline-block;
+ color:#f5c842;
+ margin-top:25px;
+ text-decoration:none;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>JAICHA WEB</h1>
-<nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="courses.html">Courses</a>
-<a href="exams.html">Exams</a>
-<a href="contact.html">Contact</a>
-</nav>
+<p>Programming Learning Centre</p>
 </header>
 
-<main>
-<h1>Our Courses</h1>
-<p>Choose a subject and begin learning.</p>
-<div class="grid">
-<div class="card"><h2>HTML</h2><p>Learn website structure.</p></div>
-<div class="card"><h2>CSS</h2><p>Learn website design.</p></div>
-<div class="card"><h2>JavaScript</h2><p>Learn website functionality.</p></div>
-<div class="card"><h2>Python</h2><p>Learn programming fundamentals.</p></div>
-<div class="card"><h2>Physics</h2><p>Explore physical science.</p></div>
-<div class="card"><h2>Chemistry</h2><p>Explore chemical science.</p></div>
-<div class="card"><h2>Mathematics</h2><p>Develop mathematical skills.</p></div>
-<div class="card"><h2>Biology</h2><p>Explore living organisms.</p></div>
-<div class="card"><h2>Computer Studies</h2><p>Develop computer skills.</p></div>
-</div>
-</main>
+<div class="container">
 
-<footer>© 2026 JAICHA WEB</footer>
+<h2>Programming Courses</h2>
+<p>Select a course to access its learning materials.</p>
+
+<div class="courses">
+
+<div class="course">
+<h3>Python Programming</h3>
+<p>Learn Python from beginner to advanced.</p>
+<a href="python.html">Open Notes</a>
+</div>
+
+<div class="course">
+<h3>HTML</h3>
+<p>Learn website structure and development.</p>
+<a href="html.html">Open Notes</a>
+</div>
+
+<div class="course">
+<h3>CSS</h3>
+<p>Learn website styling and design.</p>
+<a href="css.html">Open Notes</a>
+</div>
+
+<div class="course">
+<h3>JavaScript</h3>
+<p>Learn programming and website interaction.</p>
+<a href="javascript.html">Open Notes</a>
+</div>
+
+</div>
+
+<a class="back" href="../index.html">
+← Back to Home
+</a>
+
+</div>
+
 </body>
 </html>

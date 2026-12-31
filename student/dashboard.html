@@ -4,65 +4,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Dashboard | JAICHA WEB</title>
+<title>JAICHA WEB | Student Dashboard</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#08111f;
- color:#e8edf5;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-header{
- background:#101d30;
- padding:25px 15px;
- text-align:center;
- border-bottom:2px solid #d6ad55;
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #ffffff;
+    min-height: 100vh;
 }
-header h1{color:#e8bd65;margin:5px}
-header p{color:#b8c3d5}
-.container{max-width:1100px;margin:auto;padding:25px}
-h2{color:#e8bd65}
-.welcome{
- background:#111f33;
- padding:22px;
- border-radius:12px;
- margin-bottom:25px;
- border:1px solid #293c55;
+
+header {
+    background: #111c32;
+    padding: 25px 6%;
+    border-bottom: 2px solid #d6a928;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
+
+header h1 {
+    color: #e5bd52;
+    margin-bottom: 8px;
 }
-.course{
- background:#111f33;
- padding:22px;
- border-radius:12px;
- border:1px solid #293c55;
- transition:.2s;
+
+header p {
+    color: #b8c3d6;
 }
-.course:hover{
- transform:translateY(-4px);
- border-color:#d6ad55;
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
 }
-.course h3{color:#e8bd65}
-.course p{color:#b8c3d5;line-height:1.6}
-.course a{
- display:inline-block;
- background:#d6ad55;
- color:#101827;
- text-decoration:none;
- padding:10px 16px;
- border-radius:7px;
- font-weight:bold;
+
+.home {
+    display: inline-block;
+    color: #e5bd52;
+    text-decoration: none;
+    margin-bottom: 25px;
 }
-.course a:hover{background:#f0cf83}
-footer{
- text-align:center;
- padding:25px;
- color:#9aa9bd;
+
+h2 {
+    margin-bottom: 12px;
+    color: #e5bd52;
+}
+
+.intro {
+    color: #b8c3d6;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #17243b;
+    border: 1px solid #34445f;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: #e5bd52;
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: #e5bd52;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c1cada;
+    line-height: 1.6;
+    min-height: 65px;
+    margin-bottom: 20px;
+}
+
+.card a {
+    display: inline-block;
+    background: #d6a928;
+    color: #101827;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    background: #f0d47d;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #8f9bb0;
+    margin-top: 50px;
 }
 </style>
 </head>
@@ -70,60 +116,61 @@ footer{
 <body>
 
 <header>
-<h1>JAICHA WEB</h1>
-<p>STUDENT LEARNING DASHBOARD</p>
+    <h1>JAICHA WEB</h1>
+    <p>Student Learning Dashboard</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-<div class="welcome">
-<h2>Welcome to Your Learning Dashboard</h2>
-<p>
-Choose a course below to access complete learning notes,
-practical examples, exercises and examinations.
-</p>
-</div>
+    <a class="home" href="../index.html">
+        ← Back to Home
+    </a>
 
-<h2>Available Courses</h2>
+    <h2>Welcome to Your Learning Centre</h2>
 
-<div class="grid">
+    <p class="intro">
+        Access your programming courses and study materials.
+        Select a course below to open its learning notes.
+    </p>
 
-<div class="course">
-<h3>HTML Complete Course</h3>
-<p>Learn HTML from beginner to advanced, including webpage structure and forms.</p>
-<a href="notes/html.html">Open Course</a>
-</div>
+    <section class="courses">
 
-<div class="course">
-<h3>CSS Complete Course</h3>
-<p>Learn styling, colors, layouts, responsive design and animations.</p>
-<a href="notes/css.html">Open Course</a>
-</div>
+        <article class="card">
+            <h3>HTML</h3>
+            <p>Learn website structure, elements, forms and semantic HTML.</p>
+            <a href="./notes/html.html">Open Course</a>
+        </article>
 
-<div class="course">
-<h3>JavaScript Complete Course</h3>
-<p>Learn programming fundamentals, functions, DOM and interactive websites.</p>
-<a href="notes/javascript.html">Open Course</a>
-</div>
+        <article class="card">
+            <h3>CSS</h3>
+            <p>Learn styling, layouts, responsive design and animations.</p>
+            <a href="./notes/css.html">Open Course</a>
+        </article>
 
-<div class="course">
-<h3>Python Complete Course</h3>
-<p>Learn Python programming, variables, conditions, loops and projects.</p>
-<a href="notes/python.html">Open Course</a>
-</div>
+        <article class="card">
+            <h3>JavaScript</h3>
+            <p>Learn programming logic, functions, DOM and interactivity.</p>
+            <a href="./notes/javascript.html">Open Course</a>
+        </article>
 
-<div class="course">
-<h3>Termux Complete Course</h3>
-<p>Learn Termux, Linux commands, Bash scripting, Python, Git and practical projects.</p>
-<a href="notes/termux.html">Open Course</a>
-</div>
+        <article class="card">
+            <h3>Python</h3>
+            <p>Learn Python syntax, variables, functions and projects.</p>
+            <a href="./notes/python.html">Open Course</a>
+        </article>
 
-</div>
+        <article class="card">
+            <h3>Termux</h3>
+            <p>Learn terminal commands, Linux basics and practical tools.</p>
+            <a href="./notes/termux.html">Open Course</a>
+        </article>
 
-</div>
+    </section>
+
+</main>
 
 <footer>
-<p>JAICHA WEB | Learn. Practice. Build.</p>
+    JAICHA WEB © 2026 | Student Learning Centre
 </footer>
 
 </body>

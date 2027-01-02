@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080808">
+<title>JAICHA TECH | Admin Dashboard</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090909;color:#f5f5f5;min-height:100vh}
+header{background:#111;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #3b301a}
+.logo{font-size:23px;font-weight:900;color:#e5b94c;letter-spacing:2px}
+.logo span{color:white}
+main{max-width:1200px;margin:auto;padding:25px 18px}
+.panel{background:#151515;border:1px solid #3b301a;border-radius:12px;padding:22px;margin:20px 0}
+.login{max-width:430px;margin:65px auto}
+h1,h2,h3{margin-bottom:12px}
+h1,h2{color:#e5b94c}
+.muted{color:#aaa;line-height:1.6;margin-bottom:15px}
+label{display:block;margin:15px 0 7px;color:#ddd}
+input{width:100%;padding:13px;border-radius:7px;border:1px solid #555;background:#090909;color:white;font-size:15px}
+button{padding:11px 16px;border:0;border-radius:6px;background:#e5b94c;color:#111;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.login button{width:100%;margin-top:20px}
+.logout,.danger{background:#a33b3b;color:white}
+.secondary{background:#333;color:white}
+.approve{background:#287b49;color:white}
+.reject{background:#a33b3b;color:white}
+.suspend{background:#9a6a21;color:white}
+.message{margin-top:14px;line-height:1.5;color:#fca5a5;white-space:pre-wrap}
+.success{color:#86efac}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:18px}
+.stat{background:#1c1c1c;border:1px solid #3b301a;border-radius:10px;padding:20px}
+.stat p{color:#aaa;font-size:13px}
+.stat strong{display:block;font-size:32px;color:#e5b94c;margin-top:10px}
+.section-title{margin:32px 0 12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #333;font-size:13px}
+th{color:#e5b94c;background:#1c1c1c}
+td{color:#ddd}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#333;font-size:11px}
+.status.pending{color:#f5d47c;background:#443719}
+.status.active{color:#86efac;background:#173b27}
+.status.rejected,.status.suspended{color:#fca5a5;background:#482020}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.row-actions button{font-size:11px;padding:8px 10px}
+.empty{padding:20px;color:#aaa;text-align:center}
+#status{color:#aaa;margin-top:12px}
+.course-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.course{background:#1c1c1c;border:1px solid #3b301a;padding:16px;border-radius:9px}
+.course strong{display:block;margin-bottom:8px;color:#e5b94c}
+.course span{color:#aaa;font-size:13px}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
+@media(max-width:550px){header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">JAICHA <span>TECH</span></div>
+    <small style="color:#aaa">Administrator Control Panel</small>
+  </div>
+  <button id="logoutBtn" class="logout hidden">Logout</button>
+</header>
+
+<main>
+
+<section id="loginPanel" class="panel login">
+  <h2>Admin Login</h2>
+  <p class="muted">Sign in to manage your JAICHA TECH platform.</p>
+
+  <form id="loginForm">
+    <label for="username">Admin Username</label>
+    <input id="username" autocomplete="username" required>
+
+    <label for="password">Admin Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <button id="loginBtn" type="submit">Secure Login</button>
+  </form>
+
+  <p id="loginMessage" class="message" role="alert"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="panel">
+    <h2>Welcome, Administrator</h2>
+    <p class="muted">Manage student membership and monitor your learning platform.</p>
+    <div class="actions">
+      <button id="refreshBtn">Refresh Dashboard</button>
+    </div>
+    <p id="status" aria-live="polite">Dashboard ready.</p>
+  </div>
+
+  <h2 class="section-title">Student Statistics</h2>
+
+  <div class="grid">
+    <div class="stat">
+      <p>TOTAL STUDENTS</p>
+      <strong id="totalStudents">—</strong>
+    </div>
+    <div class="stat">
+      <p>ACTIVE STUDENTS</p>
+      <strong id="activeStudents">—</strong>
+    </div>
+    <div class="stat">
+      <p>PENDING REQUESTS</p>
+      <strong id="pendingStudents">—</strong>
+    </div>
+    <div class="stat">
+      <p>SUSPENDED STUDENTS</p>
+      <strong id="suspendedStudents">—</strong>
+    </div>
+  </div>
+
+  <h2 class="section-title">Membership Requests</h2>
+
+  <div class="panel">
+    <p class="muted">
+      Review new membership applications. Only approved students can access their accounts.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Email</th>
+            <th>Student Number</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="pendingTable">
+          <tr><td colspan="5" class="empty">Loading requests...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="pendingMessage" class="message"></p>
+  </div>
+
+  <h2 class="section-title">All Students</h2>
+
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Username</th>
+            <th>Student Number</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentsTable">
+          <tr><td colspan="5" class="empty">Loading students...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="section-title">Course Enrollments</h2>
+
+  <div class="panel">
+    <div id="courseList" class="course-list">
+      <p class="empty">Course statistics will appear here.</p>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  JAICHA TECH © <span id="year"></span> | Learn. Build. Innovate.
+</footer>
+
+<script>
+"use strict";
+
+const API = "https://jaicha-tech-admin.issajafari093.workers.dev";
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const loginMessage = document.getElementById("loginMessage");
+const logoutBtn = document.getElementById("logoutBtn");
+const statusText = document.getElementById("status");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "Request failed.");
+  }
+
+  return data;
+}
+
+function showDashboard() {
+  loginPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  logoutBtn.classList.remove("hidden");
+}
+
+function showLogin() {
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  logoutBtn.classList.add("hidden");
+}
+
+function getStudents(data) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data.students)) return data.students;
+  if (Array.isArray(data.data)) return data.data;
+  return [];
+}
+
+function makeCell(text) {
+  const cell = document.createElement("td");
+  cell.textContent = text == null ? "—" : String(text);
+  return cell;
+}
+
+function makeStatus(status) {
+  const span = document.createElement("span");
+  const value = String(status || "unknown").toLowerCase();
+  span.className = "status " + value;
+  span.textContent = value.toUpperCase();
+  return span;
+}
+
+function makeActionButton(label, className, callback) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.className = className;
+  button.addEventListener("click", callback);
+  return button;
+}
+
+async function updateStudent(id, action) {
+  if (!id) {
+    alert("Student ID is missing.");
+    return;
+  }
+
+  const messages = {
+    approve: "Approve this student's membership?",
+    reject: "Reject this membership request?",
+    suspend: "Suspend this student account?"
+  };
+
+  if (!confirm(messages[action] || "Continue?")) return;
+
+  try {
+    statusText.textContent = "Updating student account...";
+
+    await apiRequest(
+      "/api/admin/students/" + encodeURIComponent(id) + "/" + action,
+      { method: "POST", body: JSON.stringify({}) }
+    );
+
+    statusText.textContent = "Student account updated.";
+    await loadDashboardData();
+
+  } catch(error) {
+    statusText.textContent = "Could not update student: " + error.message;
+    alert(error.message);
+  }
+}
+
+function renderStudents(students) {
+  const pendingTable = document.getElementById("pendingTable");
+  const studentsTable = document.getElementById("studentsTable");
+
+  pendingTable.replaceChildren();
+  studentsTable.replaceChildren();
+
+  const pending = students.filter(s =>
+    String(s.status || "").toLowerCase() === "pending"
+  );
+
+  if (!pending.length) {
+    const row = document.createElement("tr");
+    const cell = makeCell("No pending membership requests.");
+    cell.colSpan = 5;
+    cell.className = "empty";
+    row.appendChild(cell);
+    pendingTable.appendChild(row);
+  }
+
+  pending.forEach(student => {
+    const row = document.createElement("tr");
+
+    row.appendChild(makeCell(student.student_name || student.name));
+    row.appendChild(makeCell(student.email));
+    row.appendChild(makeCell(student.student_number));
+
+    const statusCell = document.createElement("td");
+    statusCell.appendChild(makeStatus(student.status));
+    row.appendChild(statusCell);
+
+    const actionCell = document.createElement("td");
+    const actions = document.createElement("div");
+    actions.className = "row-actions";
+
+    actions.appendChild(makeActionButton("Approve", "approve",
+      () => updateStudent(student.id, "approve")));
+
+    actions.appendChild(makeActionButton("Reject", "reject",
+      () => updateStudent(student.id, "reject")));
+
+    actionCell.appendChild(actions);
+    row.appendChild(actionCell);
+    pendingTable.appendChild(row);
+  });
+
+  if (!students.length) {
+    const row = document.createElement("tr");
+    const cell = makeCell("No students found.");
+    cell.colSpan = 5;
+    cell.className = "empty";
+    row.appendChild(cell);
+    studentsTable.appendChild(row);
+  }
+
+  students.forEach(student => {
+    const row = document.createElement("tr");
+
+    row.appendChild(makeCell(student.student_name || student.name));
+    row.appendChild(makeCell(student.username));
+    row.appendChild(makeCell(student.student_number));
+
+    const statusCell = document.createElement("td");
+    statusCell.appendChild(makeStatus(student.status));
+    row.appendChild(statusCell);
+
+    const actionCell = document.createElement("td");
+    const actions = document.createElement("div");
+    actions.className = "row-actions";
+
+    const current = String(student.status || "").toLowerCase();
+
+    if (current === "active") {
+      actions.appendChild(makeActionButton("Suspend", "suspend",
+        () => updateStudent(student.id, "suspend")));
+    } else if (current === "suspended") {
+      actions.appendChild(makeActionButton("Approve", "approve",
+        () => updateStudent(student.id, "approve")));
+    } else if (current === "pending") {
+      actions.appendChild(makeActionButton("Approve", "approve",
+        () => updateStudent(student.id, "approve")));
+      actions.appendChild(makeActionButton("Reject", "reject",
+        () => updateStudent(student.id, "reject")));
+    }
+
+    actionCell.appendChild(actions);
+    row.appendChild(actionCell);
+    studentsTable.appendChild(row);
+  });
+
+  document.getElementById("totalStudents").textContent = students.length;
+  document.getElementById("activeStudents").textContent =
+    students.filter(s => s.status === "active").length;
+  document.getElementById("pendingStudents").textContent = pending.length;
+  document.getElementById("suspendedStudents").textContent =
+    students.filter(s => s.status === "suspended").length;
+}
+
+function renderCourses(courses) {
+  const list = document.getElementById("courseList");
+  list.replaceChildren();
+
+  if (!Array.isArray(courses) || !courses.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No course statistics available.";
+    list.appendChild(empty);
+    return;
+  }
+
+  courses.forEach(course => {
+    const item = document.createElement("div");
+    item.className = "course";
+
+    const name = document.createElement("strong");
+    name.textContent = course.course_name || course.title || "Unnamed course";
+
+    const count = document.createElement("span");
+    count.textContent = "Students enrolled: " +
+      (course.total_enrollments ?? course.totalEnrollments ?? 0);
+
+    item.append(name, count);
+    list.appendChild(item);
+  });
+}
+
+async function loadDashboardData() {
+  statusText.textContent = "Loading dashboard data...";
+
+  try {
+    const [studentData, statsData] = await Promise.all([
+      apiRequest("/api/admin/students"),
+      apiRequest("/api/admin/stats")
+    ]);
+
+    const students = getStudents(studentData);
+    const stats = statsData.stats || statsData;
+
+    renderStudents(students);
+
+    if (stats.total_students !== undefined ||
+        stats.totalStudents !== undefined) {
+      document.getElementById("totalStudents").textContent =
+        stats.total_students ?? stats.totalStudents;
+    }
+
+    if (stats.active_students !== undefined ||
+        stats.activeStudents !== undefined) {
+      document.getElementById("activeStudents").textContent =
+        stats.active_students ?? stats.activeStudents;
+    }
+
+    if (stats.pending_students !== undefined ||
+        stats.pendingStudents !== undefined) {
+      document.getElementById("pendingStudents").textContent =
+        stats.pending_students ?? stats.pendingStudents;
+    }
+
+    if (stats.suspended_students !== undefined ||
+        stats.suspendedStudents !== undefined) {
+      document.getElementById("suspendedStudents").textContent =
+        stats.suspended_students ?? stats.suspendedStudents;
+    }
+
+    const courses =
+      stats.courses ||
+      stats.course_statistics ||
+      statsData.courses ||
+      statsData.course_statistics ||
+      [];
+
+    renderCourses(courses);
+
+    statusText.textContent = "Dashboard updated successfully.";
+
+  } catch(error) {
+    statusText.textContent = "Dashboard error: " + error.message;
+  }
+}
+
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  loginBtn.disabled = true;
+  loginMessage.textContent = "Checking administrator credentials...";
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    await apiRequest("/api/admin/login", {
+      method: "POST",
+      body: JSON.stringify({username, password})
+    });
+
+    document.getElementById("password").value = "";
+    loginMessage.textContent = "";
+
+    showDashboard();
+    await loadDashboardData();
+
+  } catch(error) {
+    loginMessage.textContent = error.message;
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+
+document.getElementById("refreshBtn").addEventListener("click", loadDashboardData);
+
+logoutBtn.addEventListener("click", async () => {
+  logoutBtn.disabled = true;
+
+  try {
+    await apiRequest("/api/admin/logout", {method:"POST"});
+  } catch(error) {
+    console.error("Logout failed:", error);
+  }
+
+  showLogin();
+  logoutBtn.disabled = false;
+  loginMessage.textContent = "You have logged out.";
+});
+</script>
+
+</body>
+</html>

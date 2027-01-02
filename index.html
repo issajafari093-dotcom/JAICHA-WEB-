@@ -1,88 +1,575 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JAICHA WEB | Learn Programming</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="JAICHA TECH - Learn programming and technology.">
+<title>JAICHA TECH | Learn. Build. Innovate.</title>
+
+<style>
+:root {
+  --gold:#e5b94c;
+  --gold2:#f6d77d;
+  --bg:#080808;
+  --panel:#141414;
+  --text:#f5f5f5;
+  --muted:#aaa;
+  --border:#302817;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,8,8,.96);
+  border-bottom:1px solid var(--border);
+  padding:15px 6%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:18px;flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.logo span{color:white}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:13px;color:#ddd;font-weight:bold}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:520px;padding:100px 7%;
+  display:flex;align-items:center;
+  background:linear-gradient(110deg,#080808 40%,#211a0b);
+}
+.hero-content{max-width:760px}
+.tag{color:var(--gold);font-weight:bold;letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.1;margin:18px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#bbb;max-width:620px;font-size:17px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-block;padding:12px 22px;border-radius:6px;
+  background:var(--gold);color:#111;font-weight:bold;border:1px solid var(--gold);
+}
+.btn:hover{background:var(--gold2)}
+.btn-outline{background:transparent;color:var(--gold)}
+section{padding:75px 7%}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{font-size:32px;color:var(--gold)}
+.section-heading p{color:var(--muted);margin-top:8px}
+.course-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.course-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:23px;border-radius:12px;transition:.2s;
+}
+.course-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.course-icon{font-size:28px;margin-bottom:12px}
+.course-card h3{color:var(--gold);margin-bottom:8px}
+.course-card p{font-size:14px;color:var(--muted);margin-bottom:15px}
+.course-card a{color:var(--gold);font-weight:bold;font-size:13px}
+.dark-section{background:#101010}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+}
+.feature{
+  background:#171717;border:1px solid var(--border);
+  padding:25px;border-radius:12px;
+}
+.feature h3{color:var(--gold);margin-bottom:10px}
+.feature p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.contact-box{
+  max-width:700px;margin:auto;text-align:center;
+  background:#151515;border:1px solid var(--border);
+  padding:35px;border-radius:14px;
+}
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;padding:25px;color:#888;font-size:13px;
+}
+.modal{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.85);
+  display:none;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:100%;max-width:440px;background:#151515;
+  border:1px solid var(--gold);border-radius:12px;
+  padding:25px;margin:auto;
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center}
+.modal-top h2{color:var(--gold)}
+.close-btn{background:none;color:white;border:0;font-size:27px}
+.modal-box label{display:block;margin:13px 0 6px;color:#ddd;font-size:14px}
+.modal-box input{
+  width:100%;padding:12px;background:#090909;
+  color:white;border:1px solid #444;border-radius:6px;
+}
+.modal-box button[type=submit]{
+  width:100%;margin-top:18px;padding:12px;
+  background:var(--gold);border:0;border-radius:6px;
+  font-weight:bold;
+}
+.modal-box button:disabled{opacity:.6}
+.form-message{margin-top:14px;font-size:14px;white-space:pre-wrap}
+.success{color:#86efac}
+.error{color:#fca5a5}
+.switch-text{margin-top:17px;color:#aaa;font-size:14px;text-align:center}
+.switch-text button{background:none;border:0;color:var(--gold)}
+.notice{
+  background:#211b0d;border:1px solid #66501d;
+  color:#f4d98e;padding:13px;border-radius:7px;
+  margin-top:15px;font-size:13px;
+}
+@media(max-width:650px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:13px}
+  .hero{padding:75px 7%;min-height:450px}
+  section{padding:55px 6%}
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">JAICHA WEB</div>
+<header>
+  <a class="logo" href="#home">JAICHA <span>TECH</span></a>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="courses.html">Courses</a>
-            <a href="exams.html">Examinations</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#courses">COURSES</a>
+    <a href="#students">STUDENTS</a>
+    <a href="#vip">VIP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+    <a href="admin/index.html">ADMIN</a>
+  </nav>
+</header>
 
-    <main>
-        <section class="hero">
-            <h1>WELCOME TO JAICHA WEB</h1>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">WELCOME TO JAICHA TECH</div>
+    <h1>Learn. <span>Build.</span><br>Innovate.</h1>
+    <p>
+      Explore programming, computer technology and digital skills.
+      Develop your knowledge and build your future with JAICHA TECH.
+    </p>
 
-            <h2>Learn. Practice. Build Your Future.</h2>
+    <div class="buttons">
+      <a href="#courses" class="btn">Explore Courses</a>
+      <button class="btn btn-outline" onclick="openModal('registerModal')">
+        Join JAICHA TECH
+      </button>
+    </div>
+  </div>
+</section>
 
-            <p>
-                Welcome to JAICHA WEB Programming Academy.
-                Learn programming step by step, access study
-                materials and test your knowledge through exams.
-            </p>
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-heading">
+    <h2>Our Technology Courses</h2>
+    <p>Explore our learning programmes.</p>
+  </div>
 
-            <a href="courses.html" class="btn">
-                START LEARNING
-            </a>
-        </section>
+  <div class="course-grid">
 
-        <section class="courses">
-            <h2>Our Programming Courses</h2>
+    <div class="course-card">
+      <div class="course-icon">🌐</div>
+      <h3>HTML</h3>
+      <p>Learn how to create and structure websites.</p>
+      <a href="courses/html/index.html">Explore Course →</a>
+    </div>
 
-            <div class="course-card">
-                <h3>HTML</h3>
-                <p>Learn how to create web pages.</p>
-                <a href="courses.html">Explore Course</a>
-            </div>
+    <div class="course-card">
+      <div class="course-icon">🎨</div>
+      <h3>CSS</h3>
+      <p>Learn website styling, layouts and responsive design.</p>
+      <a href="courses/css/index.html">Explore Course →</a>
+    </div>
 
-            <div class="course-card">
-                <h3>CSS</h3>
-                <p>Learn how to style beautiful websites.</p>
-                <a href="courses.html">Explore Course</a>
-            </div>
+    <div class="course-card">
+      <div class="course-icon">⚡</div>
+      <h3>JavaScript</h3>
+      <p>Build interactive websites and applications.</p>
+      <a href="courses/javascript/index.html">Explore Course →</a>
+    </div>
 
-            <div class="course-card">
-                <h3>JavaScript</h3>
-                <p>Learn how to make websites interactive.</p>
-                <a href="courses.html">Explore Course</a>
-            </div>
+    <div class="course-card">
+      <div class="course-icon">🐍</div>
+      <h3>Python</h3>
+      <p>Learn programming fundamentals with Python.</p>
+      <a href="courses/python/index.html">Explore Course →</a>
+    </div>
 
-            <div class="course-card">
-                <h3>Python</h3>
-                <p>Learn programming and problem solving.</p>
-                <a href="courses.html">Explore Course</a>
-            </div>
-        </section>
+    <div class="course-card">
+      <div class="course-icon">©️</div>
+      <h3>C Programming</h3>
+      <p>Understand programming logic and C language.</p>
+      <a href="courses/c/index.html">Explore Course →</a>
+    </div>
 
-        <section class="hero">
-            <h2>Test Your Knowledge</h2>
-            <p>
-                Practice what you have learned through
-                our programming examinations.
-            </p>
+    <div class="course-card">
+      <div class="course-icon">💻</div>
+      <h3>C++</h3>
+      <p>Explore object-oriented programming with C++.</p>
+      <a href="courses/cpp/index.html">Explore Course →</a>
+    </div>
 
-            <a href="exams.html" class="btn">
-                TAKE AN EXAM
-            </a>
-        </section>
-    </main>
+    <div class="course-card">
+      <div class="course-icon">☕</div>
+      <h3>Java</h3>
+      <p>Learn Java programming and application development.</p>
+      <a href="courses/java/index.html">Explore Course →</a>
+    </div>
 
-    <footer>
-        <p>&copy; 2026 JAICHA WEB. All Rights Reserved.</p>
-        <p>Learn Programming. Build Your Future.</p>
-    </footer>
+    <div class="course-card">
+      <div class="course-icon">🐘</div>
+      <h3>PHP</h3>
+      <p>Learn server-side programming and web development.</p>
+      <a href="courses/php/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">📱</div>
+      <h3>Termux</h3>
+      <p>Understand terminal commands and Linux basics.</p>
+      <a href="termux/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🪟</div>
+      <h3>Windows</h3>
+      <p>Learn computer operations and Windows management.</p>
+      <a href="windows/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">📲</div>
+      <h3>Mobile Technology</h3>
+      <p>Explore mobile devices and technology fundamentals.</p>
+      <a href="phone-technology/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🌍</div>
+      <h3>Networking</h3>
+      <p>Learn network fundamentals and troubleshooting.</p>
+      <a href="networking/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🔐</div>
+      <h3>Cybersecurity</h3>
+      <p>Learn digital security and safe computing practices.</p>
+      <a href="cybersecurity/index.html">Explore Course →</a>
+    </div>
+
+    <div class="course-card">
+      <div class="course-icon">🗄️</div>
+      <h3>Database</h3>
+      <p>Understand data storage and database fundamentals.</p>
+      <a href="database/index.html">Explore Course →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- STUDENT CENTRE -->
+<section class="dark-section" id="students">
+  <div class="section-heading">
+    <h2>Student Learning Centre</h2>
+    <p>Your learning journey starts here.</p>
+  </div>
+
+  <div class="feature-grid">
+
+    <div class="feature">
+      <h3>Student Registration</h3>
+      <p>Create your JAICHA TECH student account and submit a membership request.</p>
+      <button class="btn" onclick="openModal('registerModal')">Request Membership</button>
+    </div>
+
+    <div class="feature">
+      <h3>Student Login</h3>
+      <p>Already approved? Sign in to access your student dashboard.</p>
+      <button class="btn" onclick="openModal('loginModal')">Student Login</button>
+    </div>
+
+    <div class="feature">
+      <h3>Student Dashboard</h3>
+      <p>Access your learning dashboard after signing in.</p>
+      <a class="btn" href="student/dashboard.html">Open Dashboard</a>
+    </div>
+
+    <div class="feature">
+      <h3>Examination Centre</h3>
+      <p>Access learning assessments and examinations.</p>
+      <a class="btn" href="examinations/index.html">Open Examinations</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- VIP -->
+<section id="vip">
+  <div class="section-heading">
+    <h2>VIP Academy</h2>
+    <p>Discover the JAICHA TECH VIP learning area.</p>
+  </div>
+
+  <div class="contact-box">
+    <h2 style="color:var(--gold);margin-bottom:12px">JAICHA TECH VIP</h2>
+    <p style="color:#aaa;margin-bottom:22px">
+      Explore additional learning opportunities through our VIP Academy.
+    </p>
+    <a href="vip/index.html" class="btn">Explore VIP Academy</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="dark-section" id="about">
+  <div class="section-heading">
+    <h2>About JAICHA TECH</h2>
+    <p>Technology education for a better future.</p>
+  </div>
+
+  <div class="contact-box">
+    <h3 style="color:var(--gold);margin-bottom:12px">Our Mission</h3>
+    <p style="color:#bbb">
+      JAICHA TECH is a technology learning platform focused on programming,
+      computer skills and digital knowledge. Our goal is to help learners
+      understand technology and develop practical skills.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-heading">
+    <h2>Contact Us</h2>
+    <p>Connect with JAICHA TECH.</p>
+  </div>
+
+  <div class="contact-box">
+    <h3 style="color:var(--gold);margin-bottom:12px">JAICHA TECH Support</h3>
+    <p style="color:#aaa;margin-bottom:22px">
+      Contact us for questions and information about our learning platform.
+    </p>
+    <a class="btn" href="https://wa.me/255660966630" target="_blank" rel="noopener">
+      Contact on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  JAICHA TECH © <span id="year"></span> | Learn. Build. Innovate.
+</footer>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal" id="registerModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Request Membership</h2>
+      <button class="close-btn" onclick="closeModal('registerModal')">×</button>
+    </div>
+
+    <p style="color:#aaa;font-size:13px;margin-top:8px">
+      Submit your details. Your account will need administrator approval.
+    </p>
+
+    <form id="registerForm">
+      <label for="regName">Full Name</label>
+      <input id="regName" name="student_name" required maxlength="100">
+
+      <label for="regEmail">Email Address</label>
+      <input id="regEmail" name="email" type="email" required maxlength="150">
+
+      <label for="regUsername">Username</label>
+      <input id="regUsername" name="username" required minlength="3" maxlength="40">
+
+      <label for="regNumber">Student Number</label>
+      <input id="regNumber" name="student_number" required maxlength="50">
+
+      <label for="regPassword">Create Password</label>
+      <input id="regPassword" name="password" type="password"
+        required minlength="8" autocomplete="new-password">
+
+      <button id="registerBtn" type="submit">Submit Membership Request</button>
+      <p id="registerMessage" class="form-message" aria-live="polite"></p>
+    </form>
+
+    <div class="notice">
+      Your request will remain pending until the administrator approves it.
+    </div>
+
+    <p class="switch-text">
+      Already have an account?
+      <button onclick="switchModal('registerModal','loginModal')">Login</button>
+    </p>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Student Login</h2>
+      <button class="close-btn" onclick="closeModal('loginModal')">×</button>
+    </div>
+
+    <form id="loginForm">
+      <label for="loginUsername">Username</label>
+      <input id="loginUsername" name="username" required autocomplete="username">
+
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" name="password" type="password"
+        required autocomplete="current-password">
+
+      <button id="loginBtn" type="submit">Secure Login</button>
+      <p id="loginMessage" class="form-message" aria-live="polite"></p>
+    </form>
+
+    <p class="switch-text">
+      Don't have an account?
+      <button onclick="switchModal('loginModal','registerModal')">Join Now</button>
+    </p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const API = "https://jaicha-tech-admin.issajafari093.workers.dev";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+function switchModal(current, next) {
+  closeModal(current);
+  openModal(next);
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.classList.remove("show");
+  });
+});
+
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "Request failed.");
+  }
+
+  return data;
+}
+
+// STUDENT REGISTRATION
+document.getElementById("registerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("registerBtn");
+  const message = document.getElementById("registerMessage");
+
+  button.disabled = true;
+  message.className = "form-message";
+  message.textContent = "Submitting your membership request...";
+
+  const payload = {
+    student_name: document.getElementById("regName").value.trim(),
+    email: document.getElementById("regEmail").value.trim(),
+    username: document.getElementById("regUsername").value.trim(),
+    student_number: document.getElementById("regNumber").value.trim(),
+    password: document.getElementById("regPassword").value
+  };
+
+  try {
+    const result = await apiRequest("/api/student/register", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    message.className = "form-message success";
+    message.textContent =
+      result.message || "Your request has been submitted. Wait for administrator approval.";
+
+    event.target.reset();
+
+  } catch (error) {
+    message.className = "form-message error";
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// STUDENT LOGIN
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginBtn");
+  const message = document.getElementById("loginMessage");
+
+  button.disabled = true;
+  message.className = "form-message";
+  message.textContent = "Checking your account...";
+
+  const payload = {
+    username: document.getElementById("loginUsername").value.trim(),
+    password: document.getElementById("loginPassword").value
+  };
+
+  try {
+    const result = await apiRequest("/api/student/login", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    message.className = "form-message success";
+    message.textContent = "Login successful. Opening your dashboard...";
+
+    event.target.reset();
+
+    setTimeout(() => {
+      window.location.href = "student/dashboard.html";
+    }, 700);
+
+  } catch (error) {
+    message.className = "form-message error";
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
 
 </body>
 </html>

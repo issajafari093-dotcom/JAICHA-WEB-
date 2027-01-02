@@ -1,26 +1,308 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAICHA WEB - Student Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>JAICHA TECH | Student Dashboard</title>
+
 <style>
-body{background:#071426;color:white;font-family:Arial;margin:0;padding:25px}
-h1{color:#d4af37;text-align:center}
-.card{background:#14243a;padding:20px;margin:15px 0;border-radius:10px}
-a{color:#d4af37;text-decoration:none;font-size:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090909;color:#f5f5f5;min-height:100vh}
+header{background:#111;padding:18px 6%;border-bottom:1px solid #3b301a;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;color:#e5b94c;letter-spacing:2px}
+.logo span{color:white}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:#e5b94c}
+button,.btn{border:0;background:#e5b94c;color:#111;padding:11px 17px;border-radius:6px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6;cursor:wait}
+.logout{background:#a33b3b;color:white}
+main{max-width:1150px;margin:auto;padding:30px 18px}
+.panel{background:#151515;border:1px solid #342a18;border-radius:12px;padding:23px;margin-bottom:22px}
+h1,h2,h3{margin-bottom:12px}
+h1{color:#e5b94c}
+h2{color:#e5b94c;font-size:22px}
+.muted{color:#aaa;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:18px}
+.stat{background:#1c1c1c;padding:20px;border:1px solid #3b301a;border-radius:9px}
+.stat p{color:#aaa;font-size:13px}
+.stat strong{display:block;font-size:30px;color:#e5b94c;margin-top:10px}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin-top:17px}
+.course{background:#1c1c1c;border:1px solid #3b301a;padding:17px;border-radius:9px}
+.course h3{color:#e5b94c}
+.course p{font-size:13px;color:#aaa;margin-bottom:13px}
+.course a{color:#e5b94c;font-weight:bold;font-size:13px;text-decoration:none}
+.progress-track{height:12px;background:#333;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-fill{height:100%;width:0;background:#e5b94c;transition:width .3s}
+.message{margin-top:15px;color:#aaa;line-height:1.5}
+.error{color:#fca5a5}
+.hidden{display:none!important}
+footer{text-align:center;color:#777;padding:25px;font-size:13px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
+
 <body>
-<h1>JAICHA WEB</h1>
-<h2>Student Learning Notes</h2>
 
-<div class="card"><a href="notes/html.html">HTML Course</a></div>
-<div class="card"><a href="notes/css.html">CSS Course</a></div>
-<div class="card"><a href="notes/javascript.html">JavaScript Course</a></div>
-<div class="card"><a href="notes/python.html">Python Course</a></div>
-<div class="card"><a href="notes/termux.html">Termux Course</a></div>
+<header>
+  <a class="logo" href="../index.html">JAICHA <span>TECH</span></a>
 
-<a href="../index.html">Back to Home</a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../index.html#courses">Courses</a>
+    <a href="../examinations/index.html">Examinations</a>
+  </nav>
+
+  <button id="logoutBtn" class="logout">Logout</button>
+</header>
+
+<main>
+
+<section id="loadingPanel" class="panel">
+  <h2>Checking your account...</h2>
+  <p class="muted">Please wait while we verify your student membership.</p>
+</section>
+
+<section id="errorPanel" class="panel hidden">
+  <h2>Access unavailable</h2>
+  <p id="errorMessage" class="muted">
+    You need an approved student account to access this dashboard.
+  </p>
+  <br>
+  <a class="btn" href="../index.html">Return to Homepage</a>
+  <a class="btn" href="../index.html#students">Student Login</a>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="panel">
+    <h1>Welcome to JAICHA TECH</h1>
+    <p class="muted">Your personal learning dashboard.</p>
+    <br>
+    <h3 id="studentName">Student</h3>
+    <p id="studentEmail" class="muted"></p>
+    <p id="studentNumber" class="muted"></p>
+    <p id="accountStatus" class="message"></p>
+  </div>
+
+  <h2>Learning Overview</h2>
+
+  <div class="grid">
+    <div class="stat">
+      <p>MY COURSES</p>
+      <strong id="courseCount">0</strong>
+    </div>
+
+    <div class="stat">
+      <p>COMPLETED LESSONS</p>
+      <strong id="completedLessons">0</strong>
+    </div>
+
+    <div class="stat">
+      <p>MY PROGRESS</p>
+      <strong id="progressPercent">0%</strong>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:22px">
+    <h2>My Learning Progress</h2>
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+    <p id="progressText" class="muted">Loading progress...</p>
+  </div>
+
+  <div class="panel">
+    <h2>My Learning Centre</h2>
+    <p class="muted">Your available learning programmes.</p>
+
+    <div id="courseList" class="course-grid">
+      <p class="muted">Loading courses...</p>
+    </div>
+
+    <p id="courseMessage" class="message"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Programming Academy</h2>
+    <div class="course-grid">
+      <div class="course"><h3>HTML</h3><p>Website structure.</p><a href="../courses/html/index.html">Open →</a></div>
+      <div class="course"><h3>CSS</h3><p>Website styling.</p><a href="../courses/css/index.html">Open →</a></div>
+      <div class="course"><h3>JavaScript</h3><p>Interactive websites.</p><a href="../courses/javascript/index.html">Open →</a></div>
+      <div class="course"><h3>Python</h3><p>Programming fundamentals.</p><a href="../courses/python/index.html">Open →</a></div>
+      <div class="course"><h3>C</h3><p>Programming foundations.</p><a href="../courses/c/index.html">Open →</a></div>
+      <div class="course"><h3>C++</h3><p>Object-oriented programming.</p><a href="../courses/cpp/index.html">Open →</a></div>
+      <div class="course"><h3>Java</h3><p>Java development.</p><a href="../courses/java/index.html">Open →</a></div>
+      <div class="course"><h3>PHP</h3><p>Server-side development.</p><a href="../courses/php/index.html">Open →</a></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Technology Academies</h2>
+    <div class="course-grid">
+      <div class="course"><h3>Termux</h3><p>Terminal and Linux basics.</p><a href="../termux/index.html">Open →</a></div>
+      <div class="course"><h3>Windows</h3><p>Computer operations.</p><a href="../windows/index.html">Open →</a></div>
+      <div class="course"><h3>Mobile Technology</h3><p>Mobile device knowledge.</p><a href="../phone-technology/index.html">Open →</a></div>
+      <div class="course"><h3>Networking</h3><p>Network fundamentals.</p><a href="../networking/index.html">Open →</a></div>
+      <div class="course"><h3>Cybersecurity</h3><p>Digital security fundamentals.</p><a href="../cybersecurity/index.html">Open →</a></div>
+      <div class="course"><h3>Database</h3><p>Data management.</p><a href="../database/index.html">Open →</a></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Examination Centre</h2>
+    <p class="muted">Access your learning examinations.</p>
+    <br>
+    <a href="../examinations/index.html" class="btn">Open Examinations</a>
+  </div>
+
+</section>
+</main>
+
+<footer>JAICHA TECH © <span id="year"></span> | Learn. Build. Innovate.</footer>
+
+<script>
+"use strict";
+
+const API = "https://jaicha-tech-admin.issajafari093.workers.dev";
+
+const loadingPanel = document.getElementById("loadingPanel");
+const errorPanel = document.getElementById("errorPanel");
+const dashboard = document.getElementById("dashboard");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API + path, {
+    ...options,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "Request failed.");
+  }
+
+  return data;
+}
+
+function showError(message) {
+  loadingPanel.classList.add("hidden");
+  dashboard.classList.add("hidden");
+  errorPanel.classList.remove("hidden");
+  document.getElementById("errorMessage").textContent = message;
+}
+
+function displayCourses(courses) {
+  const list = document.getElementById("courseList");
+  list.replaceChildren();
+
+  if (!Array.isArray(courses) || courses.length === 0) {
+    document.getElementById("courseMessage").textContent =
+      "No enrolled courses were returned by the server.";
+    return;
+  }
+
+  courses.forEach(course => {
+    const card = document.createElement("div");
+    card.className = "course";
+
+    const title = document.createElement("h3");
+    title.textContent = course.course_name || course.title || "Learning Course";
+
+    const description = document.createElement("p");
+    description.textContent = course.description || "JAICHA TECH learning programme.";
+
+    card.append(title, description);
+
+    if (course.course_url) {
+      const link = document.createElement("a");
+      link.href = course.course_url;
+      link.textContent = "Open Course →";
+      card.appendChild(link);
+    }
+
+    list.appendChild(card);
+  });
+
+  document.getElementById("courseCount").textContent = courses.length;
+}
+
+async function loadDashboard() {
+  try {
+    const data = await apiRequest("/api/student/me");
+
+    const student = data.student || data;
+
+    if (!student || !student.id) {
+      throw new Error("Your student account could not be verified.");
+    }
+
+    if (student.status !== "active") {
+      throw new Error("Your membership is not active. Please contact the administrator.");
+    }
+
+    document.getElementById("studentName").textContent =
+      student.student_name || student.name || "Student";
+
+    document.getElementById("studentEmail").textContent =
+      student.email || "";
+
+    document.getElementById("studentNumber").textContent =
+      student.student_number ? "Student Number: " + student.student_number : "";
+
+    document.getElementById("accountStatus").textContent =
+      "Account status: " + student.status;
+
+    const courseData = await apiRequest("/api/student/courses");
+    const courses = courseData.courses || [];
+
+    displayCourses(courses);
+
+    const completed = Number(data.completed_lessons || 0);
+    const total = Number(data.total_lessons || 0);
+    const percentage = total > 0
+      ? Math.min(100, Math.round(completed / total * 100))
+      : 0;
+
+    document.getElementById("completedLessons").textContent = completed;
+    document.getElementById("progressPercent").textContent = percentage + "%";
+    document.getElementById("progressBar").style.width = percentage + "%";
+    document.getElementById("progressText").textContent =
+      total > 0 ? completed + " of " + total + " lessons completed." :
+      "Your learning progress will appear here when progress tracking is connected.";
+
+    loadingPanel.classList.add("hidden");
+    errorPanel.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+  } catch(error) {
+    showError(error.message);
+  }
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const button = document.getElementById("logoutBtn");
+  button.disabled = true;
+
+  try {
+    await apiRequest("/api/student/logout", {method:"POST"});
+  } catch(error) {
+    console.error("Logout request:", error);
+  }
+
+  window.location.href = "../index.html";
+});
+
+loadDashboard();
+</script>
+
 </body>
 </html>
